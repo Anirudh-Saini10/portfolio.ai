@@ -269,7 +269,7 @@ export function Avatar({ state }: { state: AvatarState }) {
       </div>
 
       {/* Status label */}
-      <div className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em]">
+      <div className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em]">
         <span
           className={clsx(
             "h-1.5 w-1.5 rounded-full",

@@ -18,8 +18,8 @@ export function Hero() {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-cyan opacity-70" />
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyber-cyan" />
         </span>
-        <span className="font-mono text-[11px] tracking-[0.25em] text-zinc-300">
-          AVAILABLE FOR AI/ML INTERNSHIPS · 2026
+        <span className="font-mono text-[11px] tracking-[0.12em] text-zinc-300">
+          Open to AI/ML internships · 2026
         </span>
       </motion.div>
 
@@ -30,7 +30,7 @@ export function Hero() {
         transition={{ duration: 0.5, delay: 0.05 }}
         className="mt-8 text-center eyebrow"
       >
-        // PORTFOLIO.AI · INTERACTIVE RAG SYSTEM
+        Portfolio.AI · interactive RAG portfolio
       </motion.p>
 
       {/* Name — two lines: ANIRUDDHA / SAINI */}
@@ -83,21 +83,21 @@ export function Hero() {
       >
         <a
           href="#chat"
-          className="btn-neon group inline-flex items-center gap-2 rounded-full bg-cyber-cyan px-6 py-3 font-mono text-sm font-semibold text-black"
+          className="group inline-flex items-center gap-2 rounded-md bg-cyber-cyan px-6 py-3 font-mono text-sm font-semibold text-black shadow-[0_12px_32px_-20px_rgba(0,255,209,0.9)] transition hover:-translate-y-0.5"
         >
           Ask my AI portfolio
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </a>
         <a
           href="#contact"
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyber-pink to-cyber-purple px-6 py-3 font-mono text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(255,46,151,0.5)] transition hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 rounded-md border border-cyber-border bg-white/[0.04] px-6 py-3 font-mono text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyber-cyan/50"
         >
           <MessageCircle className="h-4 w-4" />
           Contact Me
         </a>
         <a
           href="#showcase"
-          className="btn-neon inline-flex items-center gap-2 rounded-full border border-cyber-border bg-white/[0.02] px-6 py-3 font-mono text-sm text-zinc-200 backdrop-blur"
+          className="inline-flex items-center gap-2 rounded-md border border-cyber-border bg-white/[0.02] px-6 py-3 font-mono text-sm text-zinc-200 backdrop-blur transition hover:-translate-y-0.5 hover:border-cyber-cyan/50"
         >
           See the work
         </a>
@@ -163,7 +163,7 @@ function Stat({
           </span>
         )}
       </p>
-      <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.25em] text-zinc-500">
+      <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
         {label}
       </p>
     </div>

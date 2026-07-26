@@ -37,16 +37,16 @@ export function ChatConsole() {
     <section id="chat" className="scroll-mt-24">
       <SectionHeader
         index="00"
-        eyebrow="LIVE · INTERACTIVE RAG"
+        eyebrow="Assistant"
         title={
           <>
-            Ask the AI{" "}
+            Ask about{" "}
             <span className="font-serif italic text-cyber-cyan">
-              anything about my work
+              projects and experience
             </span>
           </>
         }
-        description="Real RAG over project docs · Groq llama-3.1-8b · Kokoro voice."
+        description="A focused portfolio assistant backed by project notes and resume context."
       />
 
       <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
@@ -65,23 +65,21 @@ export function ChatConsole() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative overflow-hidden rounded-3xl border border-cyber-border bg-gradient-to-br from-cyber-card/80 to-cyber-darker p-5 sm:p-7"
+          className="relative overflow-hidden rounded-2xl border border-cyber-border bg-cyber-card/70 p-5 shadow-[0_24px_80px_-56px_rgba(0,0,0,0.85)] sm:p-7"
         >
-          <div className="pointer-events-none absolute -right-32 -top-32 h-64 w-64 rounded-full bg-cyber-cyan/10 blur-3xl" />
-
           <div className="relative mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyber-cyan">
-                ask.portfolio
+              <h3 className="font-display text-sm font-semibold text-white">
+                Portfolio assistant
               </h3>
-              <span className="hidden sm:inline font-mono text-[10px] text-zinc-500">
-                · Aniruddha&apos;s AI Twin
+              <span className="hidden sm:inline text-xs text-zinc-500">
+                Ask about projects, skills, or fit
               </span>
             </div>
             {avatarState === "speaking" && (
               <button
                 onClick={stopAudio}
-                className="inline-flex items-center gap-1 rounded-full border border-cyber-border px-3 py-1 text-xs text-zinc-300 hover:border-cyber-cyan/60 hover:text-cyber-cyan"
+                className="inline-flex items-center gap-1 rounded-md border border-cyber-border px-3 py-1 text-xs text-zinc-300 hover:border-cyber-cyan/60 hover:text-cyber-cyan"
               >
                 <Square className="h-3 w-3" /> stop
               </button>
@@ -93,13 +91,13 @@ export function ChatConsole() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ask anything about Aniruddha's projects..."
-              className="w-full rounded-2xl border border-cyber-border bg-cyber-darker/70 px-5 py-4 pr-14 font-mono text-sm text-zinc-100 outline-none transition placeholder:text-zinc-500 focus:border-cyber-cyan/60 focus:shadow-[0_0_0_4px_rgba(0,255,209,0.08)]"
+              className="w-full rounded-xl border border-cyber-border bg-cyber-darker/70 px-5 py-4 pr-14 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-500 focus:border-cyber-cyan/60 focus:shadow-[0_0_0_4px_rgba(0,255,209,0.08)]"
             />
             <button
               type="submit"
               disabled={isLoading || !query.trim()}
               aria-label="Send"
-              className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl bg-cyber-cyan text-black transition hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-40"
+              className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-lg bg-cyber-cyan text-black transition hover:-translate-y-[52%] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -113,14 +111,14 @@ export function ChatConsole() {
                   setQuery(q);
                   void ask({ query: q });
                 }}
-                className="rounded-full border border-cyber-border bg-white/[0.02] px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition hover:border-cyber-cyan/60 hover:text-cyber-cyan"
+                className="rounded-md border border-cyber-border bg-white/[0.02] px-3 py-1.5 text-[12px] text-zinc-400 transition hover:border-cyber-cyan/60 hover:text-cyber-cyan"
               >
                 {q}
               </button>
             ))}
           </div>
 
-          <div className="relative mt-5 min-h-[160px] rounded-2xl border border-cyber-border/70 bg-black/40 p-5">
+          <div className="relative mt-5 min-h-[160px] rounded-xl border border-cyber-border/70 bg-black/35 p-5">
             <AnimatePresence mode="wait">
               {error ? (
                 <motion.p

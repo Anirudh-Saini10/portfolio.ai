@@ -29,18 +29,18 @@ export function PortfolioShowcase() {
     <section id="showcase" className="scroll-mt-24">
       <SectionHeader
         index="01"
-        eyebrow="SHOWCASE · WORK & SKILLS"
+        eyebrow="Work and skills"
         title={
           <>
             Portfolio{" "}
             <span className="font-serif italic text-cyber-cyan">Showcase</span>
           </>
         }
-        description="Explore my journey through projects, certifications, and technical expertise."
+        description="A compact view of shipped work, current experience, credentials, and the tools I use."
       />
 
       {/* Tab bar */}
-      <div className="mb-8 flex items-center gap-1 rounded-2xl border border-cyber-border bg-cyber-darker/70 p-1.5">
+      <div className="mb-8 flex items-center gap-1 rounded-xl border border-cyber-border bg-cyber-darker/70 p-1">
         {TABS.map((t) => {
           const Icon = t.icon;
           const isActive = tab === t.id;
@@ -48,7 +48,7 @@ export function PortfolioShowcase() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 font-mono text-xs uppercase tracking-[0.2em] transition ${
+              className={`relative flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] transition ${
                 isActive
                   ? "text-white"
                   : "text-zinc-500 hover:text-zinc-300"
@@ -57,7 +57,7 @@ export function PortfolioShowcase() {
               {isActive && (
                 <motion.div
                   layoutId="tab-active"
-                  className="absolute inset-0 rounded-xl bg-cyber-purple/20 border border-cyber-purple/40"
+                  className="absolute inset-0 rounded-lg border border-cyber-cyan/30 bg-cyber-cyan/10"
                   transition={{ type: "spring", bounce: 0.18, duration: 0.5 }}
                 />
               )}
@@ -98,9 +98,7 @@ export function PortfolioShowcase() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-cyber-pink/30 bg-gradient-to-br from-cyber-pink/[0.08] via-cyber-card/60 to-cyber-purple/[0.08] p-8 sm:p-12">
-              <div className="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-cyber-pink/20 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-cyber-purple/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-cyber-border bg-cyber-card/60 p-8 shadow-[0_24px_90px_-62px_rgba(0,0,0,0.9)] sm:p-12">
 
               {/* Brand strip */}
               <div className="relative flex items-center justify-between border-b border-white/5 pb-6">
@@ -118,10 +116,10 @@ export function PortfolioShowcase() {
                   </div>
                   <div>
                     <p className="font-display text-xl font-bold tracking-tight text-white">{STARTUP.brand}</p>
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-zinc-500">litify.shop</p>
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-zinc-500">litify.shop</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyber-pink/40 bg-cyber-pink/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-cyber-pink">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-cyber-pink/30 bg-cyber-pink/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-cyber-pink">
                   <Crown className="h-3.5 w-3.5" /> Co-Founder
                 </span>
               </div>
@@ -135,7 +133,7 @@ export function PortfolioShowcase() {
 
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {STARTUP.highlights.map((h: string) => (
-                      <div key={h} className="flex items-start gap-3 rounded-xl border border-white/5 bg-black/30 p-3 text-sm text-zinc-200">
+                      <div key={h} className="flex items-start gap-3 rounded-lg border border-white/5 bg-black/30 p-3 text-sm text-zinc-200">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyber-pink" />
                         {h}
                       </div>
@@ -153,20 +151,20 @@ export function PortfolioShowcase() {
                       href={STARTUP.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyber-pink to-cyber-purple px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_10px_40px_-10px_rgba(255,46,151,0.6)] transition hover:scale-[1.02]"
+                      className="inline-flex items-center gap-2 rounded-md border border-cyber-pink/35 bg-cyber-pink/15 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white transition hover:-translate-y-0.5 hover:border-cyber-pink/60"
                     >
                       <Store className="h-4 w-4" />
                       Visit the Store
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">{STARTUP.period}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500">{STARTUP.period}</span>
                   </div>
                 </div>
 
                 {/* Right — co-founder card */}
                 <div className="relative">
                   <div className="rounded-2xl border border-white/5 bg-black/40 p-6">
-                    <p className="eyebrow">// role</p>
+                    <p className="eyebrow">Role</p>
                     <p className="mt-2 font-display text-xl font-semibold text-white">{STARTUP.role}</p>
 
                     <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5">
@@ -195,19 +193,17 @@ export function PortfolioShowcase() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-cyber-cyan/25 bg-gradient-to-br from-cyber-cyan/[0.08] via-cyber-card/60 to-emerald-500/[0.08] p-8 sm:p-12">
-              <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-cyber-cyan/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-cyber-border bg-cyber-card/60 p-8 shadow-[0_24px_90px_-62px_rgba(0,0,0,0.9)] sm:p-12">
 
               <div className="relative flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="eyebrow">// experience</p>
+                  <p className="eyebrow">Experience</p>
                   <h3 className="mt-2 font-display text-2xl font-bold text-white">
                     {EXPERIENCE.company}
                   </h3>
                   <p className="mt-1 text-sm text-zinc-400">{EXPERIENCE.role}</p>
                 </div>
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cyber-cyan/40 bg-cyber-cyan/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-cyber-cyan">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-md border border-cyber-cyan/30 bg-cyber-cyan/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-cyber-cyan">
                   <Briefcase className="h-3.5 w-3.5" /> {EXPERIENCE.period}
                 </span>
               </div>
@@ -223,7 +219,7 @@ export function PortfolioShowcase() {
 
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {EXPERIENCE.highlights.map((h: string) => (
-                      <div key={h} className="flex items-start gap-3 rounded-xl border border-white/5 bg-black/30 p-3 text-sm text-zinc-200">
+                      <div key={h} className="flex items-start gap-3 rounded-lg border border-white/5 bg-black/30 p-3 text-sm text-zinc-200">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyber-cyan" />
                         {h}
                       </div>
@@ -232,7 +228,7 @@ export function PortfolioShowcase() {
                 </div>
 
                 <div className="rounded-2xl border border-white/5 bg-black/40 p-6">
-                  <p className="eyebrow">// scope</p>
+                  <p className="eyebrow">Scope</p>
                   <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5">
                     {EXPERIENCE.metrics.map((metric) => (
                       <StartupMetric
@@ -342,7 +338,7 @@ function StartupMetric({
 }) {
   return (
     <div className="bg-black/60 px-3 py-3">
-      <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-zinc-500">{label}</p>
+      <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-zinc-500">{label}</p>
       <p className={`mt-1 font-mono text-sm ${highlight ? "text-cyber-pink" : "text-zinc-100"}`}>
         {value}
       </p>

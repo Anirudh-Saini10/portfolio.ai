@@ -1,13 +1,13 @@
 import {
   Space_Grotesk,
-  JetBrains_Mono,
+  IBM_Plex_Mono,
   Instrument_Serif,
-  Silkscreen,
+  Oxanium,
 } from "next/font/google";
 
-export const pixel = Silkscreen({
+export const pixel = Oxanium({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-pixel",
   display: "swap",
 });
@@ -19,9 +19,9 @@ export const display = Space_Grotesk({
   display: "swap",
 });
 
-export const mono = JetBrains_Mono({
+export const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
   display: "swap",
 });

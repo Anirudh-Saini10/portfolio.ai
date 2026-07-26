@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Square, Sparkles, Volume2 } from "lucide-react";
+import { ArrowRight, Square, Volume2 } from "lucide-react";
 import { usePortfolioChat } from "@/hooks/usePortfolioChat";
 import { SUGGESTED_QUESTIONS } from "@/lib/projects";
 import { Avatar } from "./Avatar";
@@ -71,7 +71,6 @@ export function ChatConsole() {
 
           <div className="relative mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-cyber-cyan" />
               <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyber-cyan">
                 ask.portfolio
               </h3>

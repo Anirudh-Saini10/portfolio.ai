@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL, ROLLING_TAGS } from "@/lib/projects";
 
 export function Hero() {
@@ -85,7 +85,6 @@ export function Hero() {
           href="#chat"
           className="btn-neon group inline-flex items-center gap-2 rounded-full bg-cyber-cyan px-6 py-3 font-mono text-sm font-semibold text-black"
         >
-          <Sparkles className="h-4 w-4" />
           Ask my AI portfolio
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </a>

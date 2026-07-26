@@ -7,6 +7,7 @@ import clsx from "clsx";
 
 const BAR_COUNT = 9;
 const PARTICLE_COUNT = 14;
+const svgCoord = (value: number) => Number(value.toFixed(3));
 
 /**
  * Audio-reactive AI core. Pure SVG + Framer Motion — no Lottie required.
@@ -116,10 +117,10 @@ export function Avatar({ state }: { state: AvatarState }) {
             const a = (i / 60) * Math.PI * 2;
             const r1 = 76;
             const r2 = i % 5 === 0 ? 70 : 73;
-            const x1 = 120 + Math.cos(a) * r1;
-            const y1 = 120 + Math.sin(a) * r1;
-            const x2 = 120 + Math.cos(a) * r2;
-            const y2 = 120 + Math.sin(a) * r2;
+            const x1 = svgCoord(120 + Math.cos(a) * r1);
+            const y1 = svgCoord(120 + Math.sin(a) * r1);
+            const x2 = svgCoord(120 + Math.cos(a) * r2);
+            const y2 = svgCoord(120 + Math.sin(a) * r2);
             return (
               <line
                 key={i}
@@ -155,8 +156,8 @@ export function Avatar({ state }: { state: AvatarState }) {
           {/* Orbiting nodes */}
           {[0, 90, 180, 270].map((deg) => {
             const a = (deg * Math.PI) / 180;
-            const x = 120 + Math.cos(a) * 58;
-            const y = 120 + Math.sin(a) * 58;
+            const x = svgCoord(120 + Math.cos(a) * 58);
+            const y = svgCoord(120 + Math.sin(a) * 58);
             return (
               <circle
                 key={deg}

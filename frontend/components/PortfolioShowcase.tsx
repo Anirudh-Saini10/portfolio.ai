@@ -2,18 +2,19 @@
 
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Award, Code2, Cpu, Crown, Layers, Store } from "lucide-react";
+import { ArrowUpRight, Award, Briefcase, Code2, Cpu, Crown, Layers, Store } from "lucide-react";
 import Image from "next/image";
-import { ALL_PROJECTS, GITHUB_URL, STARTUP, type Project } from "@/lib/projects";
+import { ALL_PROJECTS, EXPERIENCE, GITHUB_URL, STARTUP, type Project } from "@/lib/projects";
 import { CERTIFICATIONS } from "@/lib/certifications";
 import { TECH_STACK } from "@/lib/techstack";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectModal } from "./ProjectModal";
 
-type Tab = "projects" | "startup" | "certifications" | "techstack";
+type Tab = "projects" | "startup" | "experience" | "certifications" | "techstack";
 
 const TABS: { id: Tab; label: string; icon: typeof Layers }[] = [
   { id: "startup", label: "My Startup", icon: Crown },
+  { id: "experience", label: "Experience", icon: Briefcase },
   { id: "projects", label: "Projects", icon: Code2 },
   { id: "certifications", label: "Certifications", icon: Award },
   { id: "techstack", label: "Tech Stack", icon: Cpu },
@@ -180,6 +181,79 @@ export function PortfolioShowcase() {
                       Inventory, returns, and conversion funnels are where the real engineering of a product happens.
                     </p>
                   </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {tab === "experience" && (
+          <motion.div
+            key="experience"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="relative overflow-hidden rounded-3xl border border-cyber-cyan/25 bg-gradient-to-br from-cyber-cyan/[0.08] via-cyber-card/60 to-emerald-500/[0.08] p-8 sm:p-12">
+              <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-cyber-cyan/15 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
+
+              <div className="relative flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="eyebrow">// experience</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-white">
+                    {EXPERIENCE.company}
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-400">{EXPERIENCE.role}</p>
+                </div>
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cyber-cyan/40 bg-cyber-cyan/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-cyber-cyan">
+                  <Briefcase className="h-3.5 w-3.5" /> {EXPERIENCE.period}
+                </span>
+              </div>
+
+              <div className="relative mt-8 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+                <div>
+                  <p className="max-w-3xl font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                    {EXPERIENCE.headline}
+                  </p>
+                  <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-zinc-300">
+                    {EXPERIENCE.description}
+                  </p>
+
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {EXPERIENCE.highlights.map((h: string) => (
+                      <div key={h} className="flex items-start gap-3 rounded-xl border border-white/5 bg-black/30 p-3 text-sm text-zinc-200">
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyber-cyan" />
+                        {h}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-white/5 bg-black/40 p-6">
+                  <p className="eyebrow">// scope</p>
+                  <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/5 bg-white/5">
+                    {EXPERIENCE.metrics.map((metric) => (
+                      <StartupMetric
+                        key={metric.label}
+                        label={metric.label}
+                        value={metric.value}
+                        highlight={metric.label === "AI Layer"}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {EXPERIENCE.stack.map((s: string) => (
+                      <span key={s} className="tag">{s}</span>
+                    ))}
+                  </div>
+
+                  <p className="mt-6 text-xs leading-relaxed text-zinc-400">
+                    The work moved Optimist from offline, per-unit log diagnosis to live fleet visibility,
+                    health scoring, and faster operational decisions.
+                  </p>
                 </div>
               </div>
             </div>

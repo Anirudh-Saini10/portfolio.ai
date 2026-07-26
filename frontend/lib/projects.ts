@@ -109,6 +109,31 @@ export const STARTUP = {
   stack: ["WordPress", "Elementor Pro", "Razorpay", "Custom Frontend", "Analytics"],
 };
 
+/** Current internship experience from the latest resume. */
+export const EXPERIENCE = {
+  company: "Optimist",
+  role: "Full-Stack AI Developer Intern",
+  period: "June 2026 - Present",
+  headline: "Real-time Smart AC fleet monitoring for 7,700+ deployed units",
+  description:
+    "I built a production fleet analytics platform that gave managers and engineers live visibility into Optimist AC performance, replacing a legacy workflow built around raw registration counts and manual per-unit log downloads.",
+  highlights: [
+    "Built the Smart AC dashboard across frontend, backend, database, and deployment",
+    "Ingested live telemetry every 10 minutes per unit into PostgreSQL with TimescaleDB",
+    "Added charts for time to cool, time to set-point, energy efficiency, mode usage, and fleet health",
+    "Integrated LLM-powered HVAC diagnostics and natural-language queries through function calling",
+    "Designed telemetry logs, historical events, service lifecycle views, and Redis-cached health scores",
+    "Built a separate invoice tracking web app for finance workflow visibility",
+  ],
+  metrics: [
+    { label: "Fleet", value: "7,700+ ACs" },
+    { label: "Telemetry", value: "10 min sync" },
+    { label: "Database", value: "TimescaleDB" },
+    { label: "AI Layer", value: "LLM diagnostics" },
+  ],
+  stack: ["Next.js", "TypeScript", "PostgreSQL", "TimescaleDB", "Redis", "LLM Function Calling"],
+};
+
 /** All projects in display order for the tabbed showcase. */
 export const ALL_PROJECTS: Project[] = [
   FEATURED_PROJECT,

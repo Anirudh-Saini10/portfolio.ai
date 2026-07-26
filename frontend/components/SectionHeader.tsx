@@ -19,12 +19,12 @@ export function SectionHeader({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+      className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
     >
       <div>
-        <p className="eyebrow flex items-center gap-2">
-          <span className="text-zinc-500">{index}</span>
-          <span className="h-px w-5 bg-zinc-700" />
+        <p className="eyebrow">
+          <span className="text-cyber-cyan/60">{index}</span>
+          <span className="mx-2 text-zinc-700">/</span>
           {eyebrow}
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">

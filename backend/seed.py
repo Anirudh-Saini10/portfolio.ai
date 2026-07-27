@@ -39,7 +39,7 @@ CHUNKS = [
             "Aniruddha's mindset: decision-making is the most underrated skill in any room. "
             "Not frameworks, not gut instinct alone — the ability to weigh trade-offs clearly, "
             "move under uncertainty, and own the outcome. That is the real differentiator. "
-            "He is available for AI/ML engineering internships and full-time roles in 2026. "
+            "He is open to full-time AI/ML engineering roles. "
             "Strongest areas: computer vision, NLP, LLM fine-tuning, RAG pipelines, "
             "time-series fleet analytics, and full-stack development with React, Next.js, "
             "FastAPI, PostgreSQL, TimescaleDB, and Supabase. "
@@ -252,7 +252,7 @@ CHUNKS = [
             "and earned 11+ certifications from Stanford, IIT, IBM, and DeepLearning.AI. "
             "He understands the full stack — from fine-tuning transformers to deploying FastAPI backends "
             "to building React frontends. He thinks like a founder and executes like an engineer. "
-            "He is available for AI/ML internships and full-time roles in 2026. "
+            "He is open to full-time AI/ML roles. "
             "Decision-making under uncertainty and owning outcomes are his core strengths."
         ),
     },

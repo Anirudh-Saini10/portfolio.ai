@@ -18,7 +18,7 @@ built and deployed several AI/ML systems covering computer vision, NLP, LLM
 applications, and RAG, and continues working on AI products and automation systems.
 
 ## Roles He Targets
-- AI/ML Engineer internships and full-time roles
+- Full-time AI/ML Engineer roles
 - Applied ML engineer
 - LLM / RAG / agentic AI engineer
 - AI product engineer

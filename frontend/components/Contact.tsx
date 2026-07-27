@@ -57,7 +57,7 @@ export function Contact() {
             <span className="font-serif italic text-cyber-cyan">touch</span>
           </>
         }
-        description="Have a project in mind, an internship to fill, or just want to chat about AI?"
+        description="Have a project in mind, a role to fill, or just want to chat about AI?"
       />
 
       <motion.div

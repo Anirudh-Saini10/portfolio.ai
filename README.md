@@ -48,7 +48,7 @@ FastAPI Backend (Hugging Face Spaces)
         │
         ├─ 3. Build context from retrieved chunks
         │
-        └─ 4. Groq LLM (llama-3.1-8b-instant) + System Prompt → Answer
+        └─ 4. OpenRouter (DeepSeek V4 Flash) + System Prompt → Answer
                 │
                 ▼
         Frontend renders answer text
@@ -83,7 +83,7 @@ FastAPI Backend (Hugging Face Spaces)
 | FastAPI | Async Python API server |
 | SentenceTransformers (`all-MiniLM-L6-v2`) | Query embedding |
 | Supabase (pgvector) | Vector database for cosine similarity search |
-| Groq (`llama-3.1-8b-instant`) | LLM for answer generation (500K tokens/day free) |
+| OpenRouter (`deepseek/deepseek-v4-flash`) | LLM for answer generation |
 | Python `asyncio` + ThreadPoolExecutor | Non-blocking inference pipeline |
 
 ### Infrastructure
@@ -102,7 +102,7 @@ FastAPI Backend (Hugging Face Spaces)
 
 2. **Query** — On each question, the backend embeds the query into the same 384-dimensional space, then calls Supabase's `match_documents` RPC which runs `<=>` cosine similarity and returns the top-5 most relevant chunks.
 
-3. **Generation** — The retrieved chunks are injected as context into a structured prompt sent to Groq's Llama model. The system prompt enforces Aniruddha's voice, canonical answers for suggested questions, and a portfolio CTA for project answers.
+3. **Generation** — The retrieved chunks are injected as context into a structured prompt sent to DeepSeek V4 Flash via OpenRouter. The system prompt enforces Aniruddha's voice, canonical answers for suggested questions, and a portfolio CTA for project answers.
 
 4. **Canonical Answers** — For the 6 pre-wired suggested questions, verbatim answers are embedded directly in the system prompt so they're always consistent and accurate, regardless of what pgvector retrieves.
 
@@ -178,7 +178,7 @@ npm run dev
 
 1. Create a Docker Space at [huggingface.co/new-space](https://huggingface.co/new-space)
 2. Push `backend/` contents to the Space repo
-3. Add secrets: `SUPABASE_URL`, `SUPABASE_KEY`, `GROQ_API_KEY`, `ALLOWED_ORIGINS`
+3. Add secrets: `SUPABASE_URL`, `SUPABASE_KEY`, `OPENROUTER_API_KEY`, `ALLOWED_ORIGINS`
 
 ### Frontend → Vercel
 
@@ -200,7 +200,7 @@ python seed.py    # Embeds all chunks and upserts into Supabase pgvector
 ```
 SUPABASE_URL=https://xxxx.supabase.co
 SUPABASE_KEY=your_supabase_anon_key
-GROQ_API_KEY=your_groq_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
 ALLOWED_ORIGINS=https://your-vercel-app.vercel.app
 ```
 

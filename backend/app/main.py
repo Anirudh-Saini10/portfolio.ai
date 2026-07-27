@@ -2,7 +2,7 @@
 
 Endpoints:
   GET  /health      - lightweight readiness probe (used by frontend to wake Railway)
-  POST /ask         - RAG: embed query -> Supabase pgvector search -> Groq answer
+  POST /ask         - RAG: embed query -> Supabase pgvector search -> OpenRouter answer
 """
 
 from __future__ import annotations
@@ -15,9 +15,8 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from openai import OpenAI
 from pydantic import BaseModel, Field
-
-from groq import Groq
 from sentence_transformers import SentenceTransformer
 from supabase import create_client, Client
 
@@ -25,7 +24,8 @@ load_dotenv()
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "deepseek/deepseek-v4-flash")
 ALLOWED_ORIGINS = [
     o.strip()
     for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
@@ -34,12 +34,19 @@ ALLOWED_ORIGINS = [
 
 if not SUPABASE_URL or not SUPABASE_KEY:
     raise RuntimeError("SUPABASE_URL and SUPABASE_KEY must be set in environment")
-if not GROQ_API_KEY:
-    raise RuntimeError("GROQ_API_KEY must be set in environment")
+if not OPENROUTER_API_KEY:
+    raise RuntimeError("OPENROUTER_API_KEY must be set in environment")
 
 # Init clients once at startup
 embed_model = SentenceTransformer("all-MiniLM-L6-v2")
-groq_client = Groq(api_key=GROQ_API_KEY)
+openrouter_client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=OPENROUTER_API_KEY,
+    default_headers={
+        "HTTP-Referer": os.getenv("OPENROUTER_SITE_URL", "https://ai-portfolio-anirudh.vercel.app"),
+        "X-Title": os.getenv("OPENROUTER_APP_NAME", "Portfolio.AI"),
+    },
+)
 sb: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 _executor = ThreadPoolExecutor(max_workers=4)
 
@@ -84,7 +91,7 @@ Q: Explain ProctorVision technically
 A: ProctorVision is built on a FastAPI async backend communicating with a React frontend over WebSocket connections for real-time frame streaming. On the CV side, I use MediaPipe FaceMesh to extract 478 3D facial landmarks per frame, from which I derive gaze direction and head pose. Head Pose Estimation uses OpenCV's solvePnP with a 3D face model to solve for rotation vectors, converted to Euler angles — pitch, yaw, roll — to detect when a student looks away from the screen. Mouth Aspect Ratio (MAR > 0.4) flags potential speech. In parallel, YOLOv8 runs object detection to identify cell phones or other unauthorized items in frame. These signals feed into a weighted violation scoring engine that computes a live integrity score from 0–100. I used modular async message handlers in FastAPI to keep the pipeline non-blocking. At session end, a PDF report is auto-generated with metrics and evidence screenshots. Tab-switching detection is also layered in via browser-level events. The whole thing is deployed on Hugging Face Spaces. Check out the portfolio showcase section for live links, demos, and more details.
 
 Q: Which projects use LLMs or RAG?
-A: Three of my projects directly use LLMs or RAG architecture. ATSense uses Google Gemini 2.0 Flash with structured JSON prompt engineering to parse resumes against job descriptions — extracting match scores, skill gaps, and AI-rewritten bullet points. PetPal integrates the Claude API for conversational pet health intelligence alongside LangChain and Supabase for memory and real-time data management. Portfolio.AI — the project this very interface is part of — is a RAG-powered interactive portfolio using Groq, Supabase pgvector for vector search, and ElevenLabs for TTS, with an animated avatar for presentation. I also hold IBM certifications specifically in RAG pipelines and LangChain-based generative AI applications. Check out the portfolio showcase section for live links, demos, and more details.
+A: Three of my projects directly use LLMs or RAG architecture. ATSense uses Google Gemini 2.0 Flash with structured JSON prompt engineering to parse resumes against job descriptions — extracting match scores, skill gaps, and AI-rewritten bullet points. PetPal integrates the Claude API for conversational pet health intelligence alongside LangChain and Supabase for memory and real-time data management. Portfolio.AI — the project this very interface is part of — is a RAG-powered interactive portfolio using DeepSeek via OpenRouter, Supabase pgvector for vector search, and ElevenLabs for TTS, with an animated avatar for presentation. I also hold IBM certifications specifically in RAG pipelines and LangChain-based generative AI applications. Check out the portfolio showcase section for live links, demos, and more details.
 
 Q: What did Aniruddha build at Litify as co-founder?
 A: At Litify, I co-founded and built a full-stack D2C e-commerce platform for room décor — covering posters, tapestries, rugs, and lights — from zero to live. I owned the full product side: catalog system design, cart and checkout UX, coupon engine logic, and the overall product experience using WordPress, Elementor Pro, custom frontend components, and Razorpay for payment integration. I drove product ideation, UI/UX, conversion funnel analysis, and iterative improvements based on real customer behavior. I also executed the go-to-market strategy including brand identity, digital marketing, and customer acquisition. This wasn't a prototype — it's a live, operational business at litify.shop, and it gave me direct exposure to inventory management, fulfillment, and the real feedback loops of a consumer product. Check out the portfolio showcase section for live links, demos, and more details.
@@ -196,8 +203,8 @@ async def ask(body: Query) -> AskResponse:
     try:
         completion = await loop.run_in_executor(
             _executor,
-            lambda: groq_client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+            lambda: openrouter_client.chat.completions.create(
+                model=OPENROUTER_MODEL,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {body.query}"},

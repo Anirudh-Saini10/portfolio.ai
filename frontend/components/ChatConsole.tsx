@@ -46,7 +46,7 @@ export function ChatConsole() {
             </span>
           </>
         }
-        description="Real RAG over project docs · Groq llama-3.1-8b · Kokoro voice."
+        description="Real RAG over project docs · DeepSeek V4 Flash · Kokoro voice."
       />
 
       <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:items-start">
@@ -140,7 +140,7 @@ export function ChatConsole() {
                   exit={{ opacity: 0 }}
                   className="space-y-2"
                 >
-                  {["embedding query", "querying pgvector", "ranking chunks", "calling groq llama"].map(
+                  {["embedding query", "querying pgvector", "ranking chunks", "calling deepseek"].map(
                     (line, i) => (
                       <motion.div
                         key={line}

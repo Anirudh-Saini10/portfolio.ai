@@ -14,7 +14,7 @@ questions and receive spoken, retrieved answers from an animated avatar.
 - Sentence Transformers (all-MiniLM-L6-v2, 384 dimensions) for embeddings
 - Supabase PostgreSQL with the pgvector extension for vector storage and
   cosine similarity search
-- Google Gemini 1.5 Flash as the answer-generation LLM
+- DeepSeek V4 Flash via OpenRouter as the answer-generation LLM
 - ElevenLabs Turbo v2 for real-time text-to-speech, proxied through a Next.js
   API route to keep the API key server-side
 
@@ -23,8 +23,8 @@ questions and receive spoken, retrieved answers from an animated avatar.
 2. The FastAPI backend embeds the question with all-MiniLM-L6-v2.
 3. Supabase pgvector returns the top K most similar chunks via a custom
    `match_projects` RPC using cosine similarity.
-4. The retrieved chunks are injected into a Gemini 1.5 Flash prompt that is
-   constrained to answer only from context.
+4. The retrieved chunks are injected into a DeepSeek V4 Flash prompt (via
+   OpenRouter) that is constrained to answer only from context.
 5. The answer text is streamed back to the frontend, displayed immediately,
    and sent to a Next.js API route that calls ElevenLabs and returns an MP3.
 6. The avatar animates while the audio plays.

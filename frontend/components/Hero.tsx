@@ -19,7 +19,7 @@ export function Hero() {
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyber-cyan" />
         </span>
         <span className="font-mono text-[11px] tracking-[0.25em] text-zinc-300">
-          AVAILABLE FOR AI/ML INTERNSHIPS · 2026
+          FULL-STACK AI INTERN @ OPTIMIST · 2026
         </span>
       </motion.div>
 

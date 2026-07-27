@@ -21,6 +21,8 @@ CHUNKS = [
             "Aniruddha Saini builds AI products. Not demos — things that actually run, "
             "handle real users, and solve real problems. He is a final-year B.Tech CSE + AI/ML "
             "student at Manipal University Jaipur, graduating 2026, based in Gurgaon, Haryana. "
+            "He is currently a Full-Stack AI Developer Intern at Optimist (June 2026 – Present), "
+            "where he built a real-time Smart AC fleet dashboard covering 7,700+ units. "
             "He co-founded Litify and ran the full product lifecycle end-to-end from zero to a "
             "live platform. On the engineering side he has shipped systems ranging from real-time "
             "AI exam proctoring with computer vision to LLM-powered tools in production. "
@@ -38,11 +40,43 @@ CHUNKS = [
             "Not frameworks, not gut instinct alone — the ability to weigh trade-offs clearly, "
             "move under uncertainty, and own the outcome. That is the real differentiator. "
             "He is available for AI/ML engineering internships and full-time roles in 2026. "
-            "Strongest areas: computer vision, NLP, LLM fine-tuning, RAG pipelines, and "
-            "full-stack development with React, Next.js, FastAPI, and Supabase. "
-            "He has shipped 6 projects and earned 11+ certifications. "
-            "Currently building PetPal — an AI pet companion with a Pet Twin simulation "
-            "and intelligent health triage using Claude and LangChain."
+            "Strongest areas: computer vision, NLP, LLM fine-tuning, RAG pipelines, "
+            "time-series fleet analytics, and full-stack development with React, Next.js, "
+            "FastAPI, PostgreSQL, TimescaleDB, and Supabase. "
+            "He has shipped 6+ projects and earned 11+ certifications. "
+            "Currently interning at Optimist and also building PetPal — an AI pet companion "
+            "with a Pet Twin simulation and intelligent health triage using Claude and LangChain."
+        ),
+    },
+
+    # ── Optimist internship ────────────────────────────────────────────────
+    {
+        "project_name": "Optimist",
+        "content": (
+            "Aniruddha is a Full-Stack AI Developer Intern at Optimist (June 2026 – Present). "
+            "He built the Optimist Smart AC Dashboard — a real-time fleet monitoring and analytics "
+            "platform covering live telemetry for 7,700+ AC units. "
+            "Before this, Optimist AC had no real-time visibility: the old system only showed raw "
+            "registration counts and required manually downloading logs for individual units, so "
+            "fleet-wide monitoring across thousands of units was impossible. "
+            "Aniruddha replaced that with an end-to-end platform spanning frontend, backend, "
+            "database, and deployment, with graphs and charts for time to cool, time to set-point, "
+            "energy efficiency, and usage per mode."
+        ),
+    },
+    {
+        "project_name": "Optimist",
+        "content": (
+            "Optimist Smart AC Dashboard technical details: automated ingestion pipeline pulls "
+            "live telemetry every 10 minutes per unit into PostgreSQL with TimescaleDB for "
+            "efficient time-series queries at fleet scale. An LLM-powered diagnostic layer "
+            "generates structured HVAC health assessments for each unit. A natural-language "
+            "query interface turns questions like 'show offline devices in Chennai' into typed "
+            "API calls via function calling. Interfaces cover telemetry logs, historical event "
+            "tracking, service lifecycle management, and a live fleet health console using "
+            "Redis-cached scores for instant load. Aniruddha also independently built and "
+            "deployed a separate invoice tracking web app for the finance team. "
+            "Stack: Next.js, TypeScript, PostgreSQL, TimescaleDB, Redis, LLM function calling."
         ),
     },
 
@@ -212,7 +246,9 @@ CHUNKS = [
         "content": (
             "Why hire Aniruddha Saini for an AI/ML role: "
             "He does not build demos — he ships products that run, handle real users, and solve real problems. "
-            "He has co-founded a startup, shipped 6 projects across computer vision, NLP, and LLMs, "
+            "At Optimist he owns a production Smart AC fleet dashboard covering 7,700+ units with "
+            "TimescaleDB telemetry, Redis health scores, and LLM diagnostics. "
+            "He has co-founded a startup, shipped 6+ projects across computer vision, NLP, and LLMs, "
             "and earned 11+ certifications from Stanford, IIT, IBM, and DeepLearning.AI. "
             "He understands the full stack — from fine-tuning transformers to deploying FastAPI backends "
             "to building React frontends. He thinks like a founder and executes like an engineer. "

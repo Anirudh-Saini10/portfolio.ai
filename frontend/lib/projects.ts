@@ -143,8 +143,8 @@ export const ALL_PROJECTS: Project[] = [
 
 export const SUGGESTED_QUESTIONS: string[] = [
   "Introduce yourself",
+  "What did Aniruddha do at Optimist?",
   "What is the strongest AI/ML project?",
-  "Explain ProctorVision technically.",
   "Which projects use LLMs or RAG?",
   "What did Aniruddha build at Litify as co-founder?",
   "Why hire Aniruddha for an AI/ML role?",

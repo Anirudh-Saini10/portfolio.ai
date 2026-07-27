@@ -9,10 +9,13 @@ specialization at Manipal University Jaipur, where he holds a 9.05 GPA and was
 awarded the Student Excellence Award.
 
 ## What He Does
-He builds and ships AI-powered products end-to-end. He has launched a full-stack
-e-commerce platform as a co-founder, built and deployed several AI/ML systems
-covering computer vision, NLP, LLM applications, and RAG, and is currently
-working on AI products and automation systems.
+He builds and ships AI-powered products end-to-end. He is currently a Full-Stack
+AI Developer Intern at Optimist (June 2026 – Present), where he built a real-time
+Smart AC fleet monitoring dashboard covering 7,700+ units with TimescaleDB
+telemetry, Redis-cached health scores, LLM diagnostics, and natural-language
+querying. He has also launched a full-stack e-commerce platform as a co-founder,
+built and deployed several AI/ML systems covering computer vision, NLP, LLM
+applications, and RAG, and continues working on AI products and automation systems.
 
 ## Roles He Targets
 - AI/ML Engineer internships and full-time roles

@@ -83,7 +83,12 @@ async function get<T>(path: string, revalidate: number): Promise<{ status: numbe
     next: { revalidate },
   });
   if (res.status === 204) return { status: 204, body: null };
-  if (!res.ok) throw new Error(`Spotify ${path} ${res.status}`);
+  if (!res.ok) {
+    throw Object.assign(new Error(`Spotify ${path} ${res.status}`), {
+      status: res.status,
+      retryAfter: Number(res.headers.get("retry-after")) || 0,
+    });
+  }
   return { status: res.status, body: (await res.json()) as T };
 }
 
@@ -171,13 +176,35 @@ type SPlaylist = {
   tracks?: { total?: number };
 };
 
-async function getPlaylist(id: string): Promise<SPlaylist | null> {
-  try {
-    const r = await get<SPlaylist>(`/playlists/${encodeURIComponent(id)}`, SIX_HOURS);
-    return r.body;
-  } catch {
-    return null;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** A playlist, or null when Spotify couldn't be reached for it. One quick retry on a short rate limit. */
+async function getPlaylist(id: string, limit: { hit: boolean }): Promise<SPlaylist | null> {
+  for (let attempt = 0; attempt < 2 && !limit.hit; attempt++) {
+    try {
+      const r = await get<SPlaylist>(`/playlists/${encodeURIComponent(id)}`, SIX_HOURS);
+      return r.body;
+    } catch (e) {
+      const { status, retryAfter = 0 } = e as { status?: number; retryAfter?: number };
+      if (status !== 429) return null;
+      // A long back-off means stop asking for the rest; they come from the mood map instead.
+      if (retryAfter > 2 || attempt > 0) limit.hit = true;
+      else await sleep(1000 * Math.max(1, retryAfter));
+    }
   }
+  return null;
+}
+
+/** All mood playlists, a few at a time: firing ~40 requests at once gets the build rate-limited. */
+async function getPlaylists(ids: string[]): Promise<Map<string, SPlaylist | null>> {
+  const out = new Map<string, SPlaylist | null>();
+  const limit = { hit: false };
+  for (let i = 0; i < ids.length; i += 5) {
+    const batch = ids.slice(i, i + 5);
+    const got = await Promise.all(batch.map((id) => getPlaylist(id, limit)));
+    batch.forEach((id, j) => out.set(id, got[j]));
+  }
+  return out;
 }
 
 /** Every visitor sees the same playlist on a given day; it changes at midnight IST. */
@@ -238,18 +265,20 @@ export async function getMusicPage(): Promise<MusicPage> {
             SIX_HOURS,
           ).catch(() => null)
         : Promise.resolve(null),
-      Promise.all(MOODS.flatMap((m) => m.playlists.filter((p) => p.id).map((p) => getPlaylist(p.id)))),
+      getPlaylists(MOODS.flatMap((m) => m.playlists.filter((p) => p.id).map((p) => p.id))),
     ]);
 
-    const byId = new Map(playlists.filter((p): p is SPlaylist => Boolean(p)).map((p) => [p.id, p]));
 
     const moods = MOODS.map((m) => ({
       name: m.name,
       color: m.color,
       playlists: m.playlists.flatMap((p): Playlist[] => {
-        const s = byId.get(p.id);
+        if (!p.id) return [];
+        const s = playlists.get(p.id);
+        // Spotify didn't answer for this one: show it from the mood map, as offline mode does.
+        if (!s) return fallbackMoods([{ ...m, playlists: [p] }])[0].playlists;
         // Second lock: only playlists Spotify itself reports as public.
-        if (!s || s.public !== true) return [];
+        if (s.public !== true) return [];
         return [
           {
             id: s.id,

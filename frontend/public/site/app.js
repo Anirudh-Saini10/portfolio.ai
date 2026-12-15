@@ -5,6 +5,9 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CFG=(()=>{try{return JSON.parse($('#site-cfg').textContent)}catch(e){return {}}})();
 const API=String(CFG.api||'').replace(/\/$/,'');
 const MAIL='aniruddhasaini@gmail.com',SPOTIFY_ME='https://open.spotify.com/user/4az49t3m8921mxycza415f5t7';
+// Resume buttons: open the PDF in a new tab and download it too (a plain link can only do one).
+document.addEventListener('click',e=>{const a=e.target.closest('a[download][href$=".pdf"]');if(!a||!e.isTrusted||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();window.open(a.href,'_blank','noopener');const d=document.createElement('a');d.href=a.href;d.download=a.getAttribute('download')||'';document.body.appendChild(d);d.click();d.remove()});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IST=()=>new Date(Date.now()+5.5*3600e3);
 /* v7: public playlists only (no LateNights, no Extras and Tribute Archive, nothing marked personal) */

@@ -224,8 +224,9 @@ export default function ProctorGame() {
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9db4ff]">ProctorVision v0.1 · on this device</span>
       </header>
 
-      <main className="flex flex-1 items-start justify-center overflow-auto p-3 lg:items-center">
-        <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-row lg:items-start">
+      <main className="flex flex-1 items-start justify-center overflow-auto p-3">
+        {/* my-auto, not items-center: centring with auto margins never pushes the top (the score bar) out of reach */}
+        <div className="flex w-full flex-col items-center gap-3 lg:my-auto lg:w-auto lg:flex-row lg:items-start">
           <div className="flex w-full flex-col gap-2 lg:w-[min(calc(100vw-300px),calc((100vh-150px)*16/9))]">
             <ScoreBar hud={hud} live={stage === "exam" || stage === "result"} />
             <div className="relative aspect-video w-full">
@@ -250,7 +251,7 @@ export default function ProctorGame() {
               {stage === "result" && report && <Report g={report} onAgain={start} />}
             </div>
           </div>
-          <aside className="flex w-full flex-col gap-3 sm:flex-row lg:w-[256px] lg:flex-col">
+          <aside className="flex w-full flex-col gap-3 sm:flex-row lg:max-h-[calc(100vh-72px)] lg:w-[256px] lg:flex-col lg:overflow-y-auto [&>*]:shrink-0">
             <Preview canvasRef={preview} hud={hud} running={stage !== "intro" && stage !== "loading"} />
             <Rules />
           </aside>

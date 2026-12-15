@@ -1,7 +1,7 @@
 """Portfolio.AI FastAPI backend.
 
 Endpoints:
-  GET  /health      - lightweight readiness probe (used by frontend to wake Railway)
+  GET  /health      - lightweight readiness probe (pinged by the frontend to wake the backend)
   POST /ask         - RAG: embed query -> Supabase pgvector search -> OpenRouter answer
 """
 
@@ -94,7 +94,7 @@ Q: Explain ProctorVision technically
 A: ProctorVision is built on a FastAPI async backend communicating with a React frontend over WebSocket connections for real-time frame streaming. On the CV side, I use MediaPipe FaceMesh to extract 478 3D facial landmarks per frame, from which I derive gaze direction and head pose. Head Pose Estimation uses OpenCV's solvePnP with a 3D face model to solve for rotation vectors, converted to Euler angles — pitch, yaw, roll — to detect when a student looks away from the screen. Mouth Aspect Ratio (MAR > 0.4) flags potential speech. In parallel, YOLOv8 runs object detection to identify cell phones or other unauthorized items in frame. These signals feed into a weighted violation scoring engine that computes a live integrity score from 0–100. I used modular async message handlers in FastAPI to keep the pipeline non-blocking. At session end, a PDF report is auto-generated with metrics and evidence screenshots. Tab-switching detection is also layered in via browser-level events. The whole thing is deployed on Hugging Face Spaces. Check out the portfolio showcase section for live links, demos, and more details.
 
 Q: Which projects use LLMs or RAG?
-A: Four of my projects directly use LLMs or RAG architecture. At Optimist I built an LLM diagnostic layer for HVAC health assessments plus a natural-language fleet query interface using function calling. ATSense uses Google Gemini 2.0 Flash with structured JSON prompt engineering to parse resumes against job descriptions — extracting match scores, skill gaps, and AI-rewritten bullet points. PetPal integrates the Claude API for conversational pet health intelligence alongside LangChain and Supabase for memory and real-time data management. Portfolio.AI — the project this very interface is part of — is a RAG-powered interactive portfolio using DeepSeek via OpenRouter, Supabase pgvector for vector search, and ElevenLabs for TTS, with an animated avatar for presentation. I also hold IBM certifications specifically in RAG pipelines and LangChain-based generative AI applications. Check out the portfolio showcase section for live links, demos, and more details.
+A: Four of my projects directly use LLMs or RAG architecture. At Optimist I built an LLM diagnostic layer for HVAC health assessments plus a natural-language fleet query interface using function calling. ATSense uses Google Gemini 2.0 Flash with structured JSON prompt engineering to parse resumes against job descriptions — extracting match scores, skill gaps, and AI-rewritten bullet points. PetPal integrates the Claude API for conversational pet health intelligence alongside LangChain and Supabase for memory and real-time data management. Portfolio.AI — the project this very interface is part of — is a RAG-powered interactive portfolio using DeepSeek via OpenRouter, Supabase pgvector for vector search, and Kokoro TTS for voice, with an animated avatar for presentation. I also hold IBM certifications specifically in RAG pipelines and LangChain-based generative AI applications. Check out the portfolio showcase section for live links, demos, and more details.
 
 Q: What did Aniruddha build at Litify as co-founder?
 A: At Litify, I co-founded and built a full-stack D2C e-commerce platform for room décor — covering posters, tapestries, rugs, and lights — from zero to live. I owned the full product side: catalog system design, cart and checkout UX, coupon engine logic, and the overall product experience using WordPress, Elementor Pro, custom frontend components, and Razorpay for payment integration. I drove product ideation, UI/UX, conversion funnel analysis, and iterative improvements based on real customer behavior. I also executed the go-to-market strategy including brand identity, digital marketing, and customer acquisition. This wasn't a prototype — it's a live, operational business at litify.shop, and it gave me direct exposure to inventory management, fulfillment, and the real feedback loops of a consumer product. Check out the portfolio showcase section for live links, demos, and more details.
@@ -111,7 +111,7 @@ Right now he is also deep in PetPal — an AI pet companion app built around a P
 Short-term focused on applied AI engineering. Longer-term targeting an MBA at a serious European program — because the most interesting work happens where technical depth meets strategic leadership.
 One thing he keeps coming back to: decision-making is the most underrated skill in any room. Not frameworks, not gut instinct alone — the ability to weigh trade-offs clearly, move under uncertainty, and own the outcome. That is the real differentiator.
 Final-year B.Tech CSE + AI/ML student at Manipal University Jaipur, graduating 2026. Based in Gurgaon, Haryana, India.
-Contact: aniruddhasaini@gmail.com | GitHub: github.com/Anirudh-Saini10 | LinkedIn: linkedin.com/in/aniruddhasaini
+Contact: aniruddhasaini@gmail.com | GitHub: github.com/Anirudh-Saini10 | LinkedIn: linkedin.com/in/anirudh-saini1
 
 PROJECTS IN DETAIL:
 
@@ -189,22 +189,27 @@ async def ask(body: Query) -> AskResponse:
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Embedding error: {e}")
 
-    try:
-        result = await loop.run_in_executor(
-            _executor,
-            lambda: sb.rpc(
+    def _match(project_filter: Optional[str]) -> list[dict]:
+        try:
+            res = sb.rpc(
                 "match_projects",
                 {
                     "query_embedding": vec,
                     "match_count": body.match_count,
-                    "project_filter": body.project_filter,
+                    "project_filter": project_filter,
                 },
-            ).execute(),
-        )
-    except Exception:
-        result = type("R", (), {"data": []})()  # fall through gracefully
+            ).execute()
+            return res.data or []
+        except Exception as e:
+            print(f"Vector search error: {e}")
+            return []
 
-    rows = result.data or []
+    rows = await loop.run_in_executor(_executor, _match, body.project_filter)
+    # Frontend sends lowercase slugs (e.g. "proctorvision") but stored
+    # project_name casing depends on the seeding script; fall back to an
+    # unfiltered search so a casing mismatch never leaves the LLM context-free.
+    if not rows and body.project_filter:
+        rows = await loop.run_in_executor(_executor, _match, None)
     context = (
         "\n---\n".join(
             f"[{r.get('project_name', 'general')}] {r.get('content', '')}" for r in rows
@@ -237,6 +242,8 @@ async def ask(body: Query) -> AskResponse:
         {
             "project_name": r.get("project_name"),
             "similarity": r.get("similarity"),
+            # a short excerpt, so the site's Sources rail can show what was matched
+            "content": " ".join((r.get("content") or "").split())[:160],
         }
         for r in rows
     ]

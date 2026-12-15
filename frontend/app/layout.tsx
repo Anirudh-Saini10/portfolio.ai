@@ -1,43 +1,24 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { BackendWaker } from "@/components/BackendWaker";
-import { CursorSpotlight } from "@/components/CursorSpotlight";
-import { CustomCursor } from "@/components/CustomCursor";
-import { SoundProvider } from "@/components/SoundProvider";
-import { TopBar } from "@/components/TopBar";
-import { display, mono, serif, pixel } from "./fonts";
+import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "Aniruddha Saini · Portfolio.AI",
-  description:
-    "Interactive AI-powered portfolio. Ask anything about Aniruddha's projects — answered live by a RAG pipeline over project docs.",
   metadataBase: new URL("https://ai-portfolio-anirudh.vercel.app"),
+  title: { default: "Aniruddha Saini", template: "%s · Aniruddha Saini" },
+  description:
+    "Full-stack developer and AI automation engineer in Gurgaon. Ask my AI twin about my work, or take a walk down my street.",
   openGraph: {
-    title: "Aniruddha Saini · Portfolio.AI",
-    description:
-      "Ask anything about my projects — answered live by RAG over project docs.",
+    title: "Aniruddha Saini",
+    description: "Full-stack developer and AI automation engineer. Ask my AI twin, or take a walk down my street.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#0a0a0a" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`dark ${display.variable} ${mono.variable} ${serif.variable} ${pixel.variable}`}
-    >
-      <body className="antialiased selection:bg-cyber-cyan/30 selection:text-white">
-        <CursorSpotlight />
-        <CustomCursor />
-        <SoundProvider />
-        <TopBar />
-        <BackendWaker />
-        {children}
-      </body>
+    <html lang="en">
+      {/* the site sets body classes per page before hydration (components/site/Site.tsx) */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

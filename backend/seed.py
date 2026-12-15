@@ -30,7 +30,7 @@ CHUNKS = [
             "serious European program — because the most interesting work happens where technical "
             "depth meets strategic leadership. "
             "Contact: aniruddhasaini@gmail.com. GitHub: github.com/Anirudh-Saini10. "
-            "LinkedIn: linkedin.com/in/aniruddhasaini."
+            "LinkedIn: linkedin.com/in/anirudh-saini1."
         ),
     },
     {

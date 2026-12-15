@@ -30,3 +30,7 @@ Thumbs.db
 # Local artifacts
 portfolio_spec_extracted.txt
 *.log
+
+# Build and local tooling
+*.tsbuildinfo
+.superpowers/

@@ -1,0 +1,186 @@
+
+<canvas id="bg"></canvas>
+
+<header class="top" id="top"><div class="wrap">
+    <a href="/">Aniruddha Saini</a>
+    <nav><a href="/#work">Work</a><a href="/#ask">Ask</a><a href="/life">Off the clock</a><a href="/#contact">Contact</a></nav>
+    <div class="r">
+      <button class="btn snd" id="sndBtn" aria-pressed="true" title="Click sounds"><span class="sb"><i></i><i></i><i></i></span><span id="sndL">Sound</span></button>
+      <a class="btn" href="/Aniruddha_Saini_Resume.pdf" download>Resume ↓</a>
+      <button class="btn more" id="moreBtn" title="Walk down my street. Shortcut: W">Take a walk <span class="px"></span></button>
+    </div>
+  </div></header>
+
+<div id="main">
+
+  <div class="wrap">
+    <section class="hero">
+      <h1 id="name" aria-label="Aniruddha Saini">ANIRUDDHA<br>SAINI<span class="l s">.</span></h1>
+      <p class="role">Full-stack developer <i></i> <span>AI automation engineer</span> <i></i> <span>Gurgaon</span></p>
+      <div class="row">
+        <div>
+          <p class="lead">I build production systems <b>end to end</b>, from real-time data pipelines to <b>LLM-integrated interfaces</b>. Along the way I've shipped AI products in computer vision, RAG and LLM apps.</p>
+          <div class="stats"><span><b>4</b> AI products live</span><span><b>Dean's List</b>, MUJ</span><span>B.Tech CSE (AI/ML), 2027</span></div>
+          <div class="ctas">
+            <a class="btn solid" href="#ask">Ask my AI twin</a>
+            <a class="btn lg" href="#contact">Contact me</a>
+            <a class="ln" href="#work">See the work</a>
+            <a class="ln" href="https://github.com/Anirudh-Saini10" target="_blank">GitHub ↗</a>
+            <a class="ln" href="https://www.linkedin.com/in/anirudh-saini1" target="_blank">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="np wait" id="np" data-np>
+          <div class="art"></div>
+          <div>
+            <div class="k"><span class="eq"><i></i><i></i><i></i></span>On Spotify</div>
+            <div class="t">Asking Spotify…</div>
+            <div class="a">&nbsp;</div>
+            <div class="bar"><i></i></div>
+            <div class="tm"><span class="npE">0:00</span><span class="npR">0:00</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="ask">
+      <div class="sh"><h2>Ask my AI twin.</h2><p>It answers from my own notes and shows you which ones it used. Ask about a project, a role, or how I think.</p></div>
+      <div class="askp">
+        <div class="ask-main">
+          <div class="ask-head"><span class="live">The twin</span><span>Answers from my notes · pgvector · DeepSeek V4 Flash</span></div>
+          <div class="thread" id="thread"><div class="empty2"><p class="et">Not sure what to ask?</p><p>Pick one of the questions below, or type your own.</p></div></div>
+          <div class="chips2" id="sugg"></div>
+          <form class="qbar" id="qform"><input id="q" placeholder="Ask about a project, a role, a decision…" autocomplete="off"><button class="btn solid sm">Ask ↵</button></form>
+        </div>
+        <aside class="ask-src">
+          <h4>Sources</h4>
+          <p class="m" id="srcHint">The notes behind each answer show up here, with how closely each one matched your question.</p>
+          <div id="srcs"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="s" id="work">
+      <div class="sh"><h2>Work.</h2><p>What I've built, where I've worked, and what I've studied. Pick a tab; everything in it is on the page.</p></div>
+      <div class="tabs2" id="tabs"></div>
+      <div id="wbody"></div>
+    </section>
+
+    <section class="s" id="life">
+      <div class="otc">
+        <div class="otc-l"><h2>Off the clock.</h2><p>Football, the piano, a playlist for most moods, and a rating system for everything I watch.</p></div>
+        <nav class="otc-doors">
+          <a href="/life/music"><span class="k">Music</span><span class="d">What's playing now, my top artists, and a playlist to try today</span><i>→</i></a>
+          <a href="/life/cinema"><span class="k">Cinema</span><span class="d">Every DWASP score I've given, with awards and a search</span><i>→</i></a>
+          <a href="/life"><span class="k">The rest of me</span><span class="d">Football, the piano, tech and the gym</span><i>→</i></a>
+        </nav>
+        <a class="otc-walk" href="#" data-walk="house">Or walk there: my house is on the street ▸</a>
+      </div>
+    </section>
+
+    <section class="s" id="contact">
+      <div class="sh"><h2>Say hi.</h2><p>Full-time roles, collaborations, or just to argue about models. I reply within a day or two.</p></div>
+      <div class="contact">
+        <div>
+          <span class="mail" onclick="navigator.clipboard&&navigator.clipboard.writeText('aniruddhasaini@gmail.com');toast('Email copied')">aniruddhasaini@gmail.com</span>
+          <div class="so"><a href="https://github.com/Anirudh-Saini10" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/anirudh-saini1" target="_blank">LinkedIn ↗</a><a href="/Aniruddha_Saini_Resume.pdf" download>Resume ↓</a></div>
+        </div>
+        <form class="f mailf"><input name="name" placeholder="Your name" maxlength="60" autocomplete="name"><input name="email" type="email" placeholder="Email" required maxlength="120" autocomplete="email"><textarea name="message" rows="3" placeholder="What's on your mind?" required maxlength="3000"></textarea><button class="btn solid">Send</button></form>
+      </div>
+      <div class="wall">
+        <div class="wh"><h3>The wall</h3><p>Not after a reply? Pin a note instead. It's public, and it shows up on the post office on my street too.</p></div>
+        <form class="wallf"><input name="name" placeholder="Your name" maxlength="24" required autocomplete="nickname"><input name="message" placeholder="Say something nice (140 characters)" maxlength="140" required autocomplete="off"><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn sm">Pin it</button></form>
+        <div class="notes" data-wall data-max="9"></div>
+      </div>
+    </section>
+  </div>
+  <footer><div class="wrap"><span>© 2026 Aniruddha Saini</span><span>Built with Next.js, FastAPI and a small RAG.</span></div></footer>
+</div>
+
+
+<!-- ===================== PAGES ===================== -->
+<div class="page" data-route="life" id="pLife" hidden><div class="wrap">
+  <div class="lhead">
+    <div>
+      <p class="kick">Off the clock</p>
+      <h1>I'm <em>21</em>. This is what I do when I'm not building.</h1>
+      <p class="li">I'm still getting better at most of these. I care about all of them more than I probably should.</p>
+      <p class="walk"><a href="#" data-walk="house">Walk there instead: my house is on the street ▸</a></p>
+    </div>
+    <div class="photo"><div class="pf"><img class="d" src="/me/portrait-dither.png" width="160" height="200" alt="Aniruddha Saini"><img class="c" src="/me/portrait.jpg" alt="" loading="lazy"></div><span>Hover for the colour version.</span></div>
+  </div>
+  <div id="lrows"></div>
+</div></div>
+
+<div class="page" data-route="life/music" id="pMusic" hidden><div class="wrap">
+  <p class="crumb"><a href="/life">Off the clock</a> / Music</p>
+  <div class="ph2"><h1>Music.</h1><p>What I've been listening to lately, live from my Spotify, and a playlist for most moods.</p></div>
+  <div class="mgrid">
+    <div class="potd">
+      <div class="art" id="potdArt"></div>
+      <div>
+        <div class="k">Today, try this one</div>
+        <h2 id="potdN">Playlist</h2>
+        <div class="m" id="potdM"></div>
+        <a class="btn solid" href="https://open.spotify.com/user/4az49t3m8921mxycza415f5t7" target="_blank" rel="noopener">Open in Spotify ↗</a>
+        <small>A different one of my playlists every day, picked at midnight.</small>
+      </div>
+    </div>
+    <div class="npbig">
+      <div class="np" data-np><div class="art"></div><div>
+        <div class="k"><span class="eq"><i></i><i></i><i></i></span>Now playing</div>
+        <div class="t">Asking Spotify…</div><div class="a">&nbsp;</div>
+        <div class="bar"><i></i></div><div class="tm"><span class="npE">0:00</span><span class="npR">0:00</span></div>
+      </div></div>
+      <div class="prof"><span id="plCount">Public playlists</span><a class="btn" href="https://open.spotify.com/user/4az49t3m8921mxycza415f5t7" target="_blank" rel="noopener">My Spotify ↗</a></div>
+    </div>
+  </div>
+  <div class="tops">
+    <div><h4>All-time five</h4><p class="m">Picked by me. Changes rarely.</p><ol id="topAll"></ol></div>
+    <div><h4>Top artists, last 4 weeks</h4><p class="m">Straight from Spotify.</p><ol id="topArt"></ol></div>
+    <div><h4>Top songs, last 4 weeks</h4><p class="m">Straight from Spotify.</p><ol id="topTr"></ol></div>
+  </div>
+  <h3 class="sub">My playlists <span>Pick a mood</span></h3>
+  <div class="mtabs" id="mtabs"></div>
+  <div class="pls" id="moods"></div>
+</div></div>
+
+<div class="page" data-route="life/cinema" id="pCinema" hidden><div class="wrap">
+  <p class="crumb"><a href="/life">Off the clock</a> / Cinema</p>
+  <div class="marq"><div class="bulbs"></div><h1>DWASP</h1><p class="eg">(E + GP)</p><div class="bulbs"></div></div>
+  <p class="cl">Every film and series I watch gets a DWASP score, a rating system I built for deciding what's actually worth your time. These are all of mine.</p>
+  <div class="cstats"><span><b id="cN">0</b> titles rated</span><span><b id="cAvg">0</b> average</span><span>Watching now: <b id="cWatch"></b></span></div>
+  <h3 class="sub">Top five films</h3><div class="posters" id="topM"></div>
+  <h3 class="sub">Top five series</h3><div class="posters" id="topS"></div>
+  <h3 class="sub">The DWASP awards <span>Picked by me</span></h3><div class="awards" id="awards"></div>
+  <h3 class="sub">Look anything up <span>Every score I've given. Gold and silver are my medals.</span></h3>
+  <div class="search"><input id="cq" placeholder="Search a title, genre or year…" autocomplete="off"><div class="fil" id="cfil"><button class="on" data-f="all">All</button><button data-f="F">Films</button><button data-f="S">Series</button></div></div>
+  <div class="ctable" id="ctable"></div>
+  <p class="tmdb">Posters and details from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</div></div>
+
+<div class="page" data-route="newspaper" id="pNews" hidden><div class="wrap">
+  <header class="mast">
+    <div class="mrow"><span>Vol. 1 · No. 0</span><span>The AI &amp; tech edition</span><span id="npDate"></span></div>
+    <h1>Aniruddha's Newspaper</h1>
+    <div class="mrow b"><span>Mostly AI</span><span>Plus the biggest phone and audio launches</span><span>New editions every few days</span></div>
+  </header>
+  <div class="soon">
+    <p class="kick2">First edition</p>
+    <h2>The presses are warming up.</h2>
+    <p class="dek">Every few days I'll put out a short edition here: what happened in AI that week, plus the biggest phone and audio launches, written plainly. The first one is on its way.</p>
+    <p class="back2"><a href="/life">← Back to Off the clock</a></p>
+  </div>
+</div></div>
+
+<!-- WORLD -->
+<div id="world" aria-label="Take a walk: my street">
+  <canvas id="wc"></canvas>
+  <div class="hud t"><span>ANIRUDDHA'S STREET <em id="clk"></em></span><span class="back" id="backBtn">← NORMAL SITE  [B]</span></div>
+  <div class="hud b"><span>← → WALK</span><span>E ENTER</span><span>ESC CLOSE</span><span>I INDEX</span></div>
+  <div class="idx" id="idx"></div>
+  <div class="mob"><div><button id="mL">◀</button> <button id="mR">▶</button></div><button id="mE">E</button></div>
+  <div class="win" id="win"><div class="tb"><span id="winT">WINDOW</span><button id="winX">×</button></div><div class="bd" id="winB"></div></div>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>

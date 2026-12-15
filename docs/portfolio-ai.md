@@ -15,8 +15,9 @@ questions and receive spoken, retrieved answers from an animated avatar.
 - Supabase PostgreSQL with the pgvector extension for vector storage and
   cosine similarity search
 - DeepSeek V4 Flash via OpenRouter as the answer-generation LLM
-- ElevenLabs Turbo v2 for real-time text-to-speech, proxied through a Next.js
-  API route to keep the API key server-side
+- Kokoro TTS (am_adam voice) via fal.ai for text-to-speech, proxied through a
+  Next.js API route to keep the API key server-side, with automatic fallback to
+  the browser's Web Speech API
 
 ## Architecture
 1. The visitor sends a question from the Next.js frontend.
@@ -25,8 +26,9 @@ questions and receive spoken, retrieved answers from an animated avatar.
    `match_projects` RPC using cosine similarity.
 4. The retrieved chunks are injected into a DeepSeek V4 Flash prompt (via
    OpenRouter) that is constrained to answer only from context.
-5. The answer text is streamed back to the frontend, displayed immediately,
-   and sent to a Next.js API route that calls ElevenLabs and returns an MP3.
+5. The answer text is returned to the frontend and displayed immediately.
+   When the visitor clicks "hear it", a Next.js API route calls Kokoro TTS
+   and returns the audio (or falls back to browser speech).
 6. The avatar animates while the audio plays.
 
 ## Why This Project Exists

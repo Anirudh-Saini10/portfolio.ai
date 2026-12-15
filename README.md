@@ -20,7 +20,7 @@ The project itself is also a portfolio project — demonstrating RAG architectur
 
 - **AI Twin Chatbot** — RAG pipeline over chunked project docs. Ask anything about Aniruddha's work, skills, or background.
 - **Animated Avatar** — Cyberpunk-styled avatar that reacts to chat state: idle, thinking, speaking, error.
-- **Voice Synthesis** — Browser-native Web Speech API with male English voice preference. Reads AI answers aloud on demand.
+- **Voice Synthesis** — Kokoro TTS (`am_adam`) via fal.ai, with automatic fallback to the browser Web Speech API. Reads AI answers aloud on demand.
 - **Portfolio Showcase** — Tabbed project browser: My Startup / Projects / Certifications / Tech Stack. Each card links to live deployments and GitHub repos.
 - **My Startup Tab** — Litify (litify.shop), a live D2C e-commerce brand co-founded by Aniruddha, displayed as a featured startup card with metrics.
 - **Suggested Questions** — Pre-wired canonical questions that trigger verbatim answers from the system prompt.
@@ -56,7 +56,7 @@ FastAPI Backend (Hugging Face Spaces)
         User clicks "hear it"
                 │
                 ▼
-        Web Speech API → Browser TTS (male English voice)
+        /api/speak → Kokoro TTS (fal.ai), fallback: Web Speech API
                 │
                 ▼
         Avatar animates → "speaking" state
@@ -75,7 +75,7 @@ FastAPI Backend (Hugging Face Spaces)
 | Framer Motion | Scroll animations, avatar state transitions |
 | Lucide React | Icons |
 | EmailJS | Contact form email delivery |
-| Web Speech API | Browser-native TTS voice synthesis |
+| Kokoro TTS (fal.ai) + Web Speech API | Voice synthesis with browser fallback |
 
 ### Backend
 | Technology | Purpose |
@@ -124,7 +124,7 @@ portfolio/
 │   ├── app/
 │   │   ├── page.tsx         # Main page — composes all sections
 │   │   ├── layout.tsx       # Root layout, metadata, fonts
-│   │   └── api/speak/       # TTS proxy route (legacy, Web Speech API used now)
+│   │   └── api/speak/       # Kokoro TTS proxy (falls back to Web Speech API)
 │   ├── components/
 │   │   ├── Hero.tsx         # Landing section with CTA buttons
 │   │   ├── ChatConsole.tsx  # AI chat interface + avatar
@@ -133,7 +133,7 @@ portfolio/
 │   │   ├── Avatar.tsx       # Animated cyberpunk avatar
 │   │   └── ...
 │   ├── hooks/
-│   │   └── usePortfolioChat.ts  # Chat state, RAG fetch, Web Speech API
+│   │   └── usePortfolioChat.ts  # Chat state, RAG fetch, TTS playback
 │   └── lib/
 │       ├── projects.ts      # All project data
 │       ├── techstack.ts     # Tech stack list
@@ -183,7 +183,7 @@ npm run dev
 ### Frontend → Vercel
 
 1. Import repo at [vercel.com](https://vercel.com), set root directory to `frontend`
-2. Add env vars: `NEXT_PUBLIC_API_URL` (HF Spaces backend URL), `NEXT_PUBLIC_EMAILJS_*` keys
+2. Add env vars: `NEXT_PUBLIC_API_URL` (HF Spaces backend URL), `NEXT_PUBLIC_EMAILJS_*` keys, optional `FAL_KEY` for Kokoro voice
 
 ### Knowledge Base — Seed Supabase
 

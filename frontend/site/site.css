@@ -648,11 +648,7 @@ ul.hl2 li{break-inside:avoid}
 .photo .pf img.c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s steps(6)}
 .photo .pf:hover img.c,.photo .pf.on img.c{opacity:1}
 
-/* the wall: a guestbook under the contact form */
-.wall{margin-top:22px;background:#121211;border:1px solid #262624;border-radius:16px;padding:30px}
-.wall .wh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
-.wall h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
-.wall .wh p{color:var(--ink2);font-size:15px;max-width:52ch}
+/* the wall: the guestbook in the street's post office */
 form.wallf{display:grid;grid-template-columns:180px 1fr auto;gap:12px;margin-top:18px;align-items:end}
 form.wallf input{background:none;border:0;border-bottom:1px solid var(--line2);padding:10px 0;color:var(--ink);font:inherit;font-size:16px;outline:0;min-width:0}
 form.wallf input:focus{border-color:var(--ink)}

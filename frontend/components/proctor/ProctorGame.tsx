@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ALERT_S, CAUGHT_AT, REWARN_S, REWARN_STEP, EXAM_S, ExamGame, GLANCE_DEG, KNOWN, LOOK_EVERY_S, OWN_CAP, PHONE_LOOK_S, PASS_ABOVE, QUESTIONS, STARE_AT, STARE_S, type Popup } from "@/lib/proctor/game";
 import { Calibrator, PoseSmoother, relative, RULES, type Pose } from "@/lib/proctor/pose";
 import { COOLDOWN_S, HALF_LIFE_S, LABELS, WEIGHTS, type Violation } from "@/lib/proctor/risk";
@@ -52,6 +52,31 @@ export default function ProctorGame() {
   const calib = useRef(new Calibrator());
   const baseline = useRef<Pose>(ZERO);
   const stageRef = useRef<Stage>("intro");
+  const mainRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  // Desktop sizing, measured rather than guessed: the game column is as wide as fits both the free width
+  // and the free height (after the real height of the score bar), so nothing ever scrolls at any zoom.
+  const [fit, setFit] = useState<{ w: number; h: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const m = mainRef.current;
+    const bar = barRef.current;
+    if (!m || !bar) return;
+    const measure = () => {
+      if (window.innerWidth < 1024) return setFit(null);
+      const cs = getComputedStyle(m);
+      const px = (v: string) => parseFloat(v) || 0;
+      const h = m.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
+      const w = m.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) - 256 - 12; // the sidebar and the gap
+      const fromH = ((h - bar.offsetHeight - 8) * 16) / 9; // 8 = the gap under the score bar
+      setFit({ w: Math.max(320, Math.floor(Math.min(w, fromH))), h: Math.floor(h) });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(m);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
   stageRef.current = stage;
 
   const stopCamera = useCallback(() => {
@@ -224,11 +249,13 @@ export default function ProctorGame() {
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9db4ff]">ProctorVision v0.1 · on this device</span>
       </header>
 
-      <main className="flex flex-1 items-start justify-center overflow-auto p-3">
+      <main ref={mainRef} className="flex min-h-0 flex-1 items-start justify-center overflow-auto p-3">
         {/* my-auto, not items-center: centring with auto margins never pushes the top (the score bar) out of reach */}
         <div className="flex w-full flex-col items-center gap-3 lg:my-auto lg:w-auto lg:flex-row lg:items-start">
-          <div className="flex w-full flex-col gap-2 lg:w-[min(calc(100vw-300px),calc((100vh-150px)*16/9))]">
-            <ScoreBar hud={hud} live={stage === "exam" || stage === "result"} />
+          <div className="flex w-full flex-col gap-2 lg:w-[min(calc(100vw-300px),calc((100vh-170px)*16/9))]" style={fit ? { width: fit.w } : undefined}>
+            <div ref={barRef}>
+              <ScoreBar hud={hud} live={stage === "exam" || stage === "result"} />
+            </div>
             <div className="relative aspect-video w-full">
               <canvas
                 ref={canvas}
@@ -251,7 +278,7 @@ export default function ProctorGame() {
               {stage === "result" && report && <Report g={report} onAgain={start} />}
             </div>
           </div>
-          <aside className="flex w-full flex-col gap-3 sm:flex-row lg:max-h-[calc(100vh-72px)] lg:w-[256px] lg:flex-col lg:overflow-y-auto [&>*]:shrink-0">
+          <aside className="flex w-full flex-col gap-3 sm:flex-row lg:max-h-[calc(100vh-72px)] lg:w-[256px] lg:flex-col lg:overflow-y-auto [&>*]:shrink-0" style={fit ? { maxHeight: fit.h } : undefined}>
             <Preview canvasRef={preview} hud={hud} running={stage !== "intro" && stage !== "loading"} />
             <Rules />
           </aside>

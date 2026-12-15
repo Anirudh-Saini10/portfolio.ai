@@ -292,4 +292,124 @@ CHUNKS: list[dict[str, str]] = [
             "phone and audio launches."
         ),
     },
+
+    # ── Every DWASP score (generated from frontend/lib/content/cinema.ts) ──
+    {
+        "project_name": "cinema",
+        "content": (
+            "Aniruddha's DWASP film scores, best first (out of 10; gold and silver are his medals): Interstellar "
+            '(2014, sci-fi) 9.6 gold; One Battle After Another (2025, action) 9.4 gold; Catch Me If You Can '
+            '(2002, crime) 9.0 gold; Dead Poets Society (1989, drama) 8.85 gold; Whiplash (2014, music drama) 8.8 '
+            'gold; The Shawshank Redemption (1994, drama) 8.8 gold; Django Unchained (2012, western) 8.8 gold; '
+            'About Time (2013, romance) 8.7 gold; The Departed (2006, crime) 8.6 gold; Mad Max: Fury Road (2015, '
+            'action) 8.6 gold; Die Hard (1988, action) 8.45 silver; Ludo (2020, dark comedy) 8.42 gold; '
+            'Oppenheimer (2023, drama) 8.4 silver; Good Will Hunting (1997, drama) 8.4 silver; Ready Player One '
+            '(2018, sci-fi) 8.37 silver; The Revenant (2015, drama) 8.36 silver; Inglourious Basterds (2009, war) '
+            '8.34 silver; Pulp Fiction (1994, crime) 8.26 silver; The Grand Budapest Hotel (2014, comedy) 8.2; '
+            "Ocean's Eleven (2001, heist) 8.2 silver; The Truman Show (1998, drama) 8.2 silver."
+        ),
+    },
+    {
+        "project_name": "cinema",
+        "content": (
+            "More of Aniruddha's DWASP film scores, from 8.2 down: Nightcrawler (2014, thriller) 8.16 silver; "
+            'Bullet Train (2022, action) 8.14 silver; Top Gun: Maverick (2022, action) 8.11; The Matrix (1999, '
+            'sci-fi) 8.08; (500) Days of Summer (2009, romance) 8.0; Prisoners (2013, thriller) 8.0; Parasite '
+            '(2019, thriller) 7.9; The Prestige (2006, thriller) 7.55; Shutter Island (2010, thriller) 7.45; The '
+            'Batman (2022, crime) 7.34; Inception (2010, sci-fi) 7.27; Scarface (1983, crime) 7.22; Inside Man '
+            '(2006, heist) 7.21; Zodiac (2007, thriller) 7.07; Fight Club (1999, drama) 6.87; Kill Bill: Vol. 1 '
+            '(2003, action) 6.72; The Godfather (1972, crime) 6.6; 10 Things I Hate About You (1999, romance) '
+            '6.3; The Big Lebowski (1998, comedy) 6.27; No Country for Old Men (2007, crime) 5.9; War Dogs (2016, '
+            'comedy) 5.9; Kiss Kiss Bang Bang (2005, action comedy) 5.2. He has rated 43 films, averaging about '
+            '7.9. His lowest-rated films are Kiss Kiss Bang Bang, War Dogs and No Country for Old Men. Reservoir '
+            'Dogs is watched but not rated yet.'
+        ),
+    },
+    {
+        "project_name": "cinema",
+        "content": (
+            "Aniruddha's DWASP series scores, best first (out of 10; gold and silver are his medals): Breaking "
+            'Bad (2008, crime) 9.7 gold; Succession (2018, drama) 9.3 gold; Death Note (2006, anime) 9.2 gold; '
+            'Sacred Games (2018, hindi) 9.18 gold; Attack on Titan (2013, anime) 9.1 gold; Sherlock (2010, crime) '
+            '9.0 gold; Hannibal (2013, crime) 8.9 gold; Mirzapur (2018, hindi) 8.8 gold; Utopia (2013, thriller) '
+            '8.8 gold; Dexter (2006, crime) 8.7 gold; True Detective (2014, crime) 8.7 silver; Rick and Morty '
+            '(2013, animated) 8.65 gold; Beef (2023, drama) 8.6 gold; The Boys (2019, action) 8.6 silver; '
+            'One-Punch Man (2015, anime) 8.5 silver; Paatal Lok (2020, hindi) 8.5 silver; Fargo (2014, crime) 8.5 '
+            'silver; Prison Break (2005, thriller) 8.43 silver.'
+        ),
+    },
+    {
+        "project_name": "cinema",
+        "content": (
+            "More of Aniruddha's DWASP series scores, from 8.4 down: Sex Education (2019, comedy drama) 8.3; "
+            'Daredevil (2015, action) 8.3; Mr Inbetween (2018, crime) 8.1; Money Heist (2017, heist) 8.0 [Season '
+            '1]; Mindhunter (2017, crime) 7.9; Squid Game (2021, thriller) 7.8; Brooklyn Nine-Nine (2013, comedy) '
+            '7.7; Loki (2021, sci-fi) 7.7; Arcane (2021, animated) 7.6 [Season 1: 8.8 · Season 2: 6.4]; Farzi '
+            '(2023, hindi) 7.4; The Pitt (2025, drama) 7.4; The Leftovers (2014, drama) 7.32; Dexter: New Blood '
+            '(2021, crime) 7.07; Barry (2018, dark comedy) 7.0; The Rehearsal (2022, comedy) 7.0 [Season 1]; '
+            'Fullmetal Alchemist (2009, anime) 6.9; The Ba***ds of Bollywood (2025, hindi) 6.9; Chainsaw Man '
+            '(2022, anime) 6.8; Mr. Robot (2015, thriller) 6.8 [Season 1]; Young Sheldon (2017, comedy) 6.72; The '
+            'Big Bang Theory (2007, comedy) 6.7; Dexter: Resurrection (2025, crime) 6.6; Peacemaker (2022, action '
+            'comedy) 6.5; Ted Lasso (2020, comedy) 6.36; Dexter: Original Sin (2024, crime) 6.15. He has rated 43 '
+            'series, averaging about 7.9. Series he would rewatch: Attack on Titan, Death Note, Mirzapur, Paatal '
+            'Lok, Sacred Games, Beef, Succession, Loki, The Boys, Sherlock, True Detective, Fargo, Mindhunter, '
+            'Utopia, Daredevil. Watched but not rated yet: Vinland Saga, Black Mirror, Better Call Saul and '
+            'Severance.'
+        ),
+    },
+
+    # ── Every playlist ─────────────────────────────────────────────────────
+    {
+        "project_name": "music",
+        "content": (
+            "Aniruddha's playlists by mood, part one. Emotion (nostalgic melancholy): Destiny (romantic ballads), "
+            "MCP.Preset (melodic chill pop), CAF.Preset (country, acoustic, folk), DeadPan (raw sadness). Hard, heat "
+            "and rock: BBR.Preset (boom bap rap), THR.Preset (trap hip-hop), RageProMax (rage, hyper-trap), Electric "
+            "Rock (hard rock, metal), UKD.Preset (UK drill). Groove N Dance: GRP.Preset (groove pop), NRG (pure "
+            "energy), DanceRnBRap (dance-pop rap), 2000sClub (2000s club hits), GRP2.Preset (dance pop), Dancehall. "
+            "Midnight Drive, for late nights and drives: RBP.Preset (nighttime R&B), MSP.Preset (midnight synth pop), "
+            "MSR.Preset (midnight-style rap), Electronica Radio (indie electronic), VTR.Preset (cloud rap), "
+            "MSB.Preset (midnight synth R&B)."
+        ),
+    },
+    {
+        "project_name": "music",
+        "content": (
+            "Aniruddha's playlists by mood, part two. FeelGood and Chill: MTR.Preset (melodic trap rap), BRP.Preset "
+            "(bedroom pop), FGP.Preset (feel-good pop), CDP.Preset (chill EDM pop), Golden Rock (classic rock). "
+            "ABEKANI, his house and EDM series: 6M melodic house, 2C club house, 7L lo-fi house, 1T trance and "
+            "future bass, 4H hard and tech house, 3I Ibiza and Afro house, 5F festival EDM. Introspect and Luxe: "
+            "Jazz Rap, Luxe Rap, MDR.Preset (melancholic, deep rap). Hindi: Moody Hindi, Bolly Dancey, Hindi Peak, "
+            "OldyGoldy, HindiHipHop. Heaven, for sleep and calm: Sleep-Lofi/Piano (lo-fi and piano), NSL.Preset "
+            "(neo soul), Dream Rock (floating indie rock), soul. The public ones are on his Spotify and the Music "
+            "page."
+        ),
+    },
+
+    # ── The site itself ────────────────────────────────────────────────────
+    {
+        "project_name": "Portfolio.AI",
+        "content": (
+            "The street: press Take a walk on this site to walk Aniruddha's pixel street with the arrow keys, press "
+            "E to enter a building, Esc to close and I for an index. The buildings: the Exam Hall (the ProctorVision "
+            "game), Ask the Twin (this AI twin in a small window), the Litify shop, the Optimist Depot (Pulse), the "
+            "Hall of Certs (his certificates), the Post Office (send him a letter, or leave a public note on the "
+            "wall), the Newsstand (his newspaper), the Record Store (playlists and what he is playing now), the "
+            "Cinema (his DWASP ratings), the Stadium (football and sports) and his house (off the clock). Press B "
+            "to go back to the normal site."
+        ),
+    },
+    {
+        "project_name": "Portfolio.AI",
+        "content": (
+            "What is on the main site: the hero with links to ask the twin, contact him and see the work; Ask (this "
+            "AI twin with a Sources rail); Work, with tabs for his startup Litify, his experience at Optimist, his "
+            "projects, his stack and his certificates; Off the clock, with the Music page, the Cinema page and the "
+            "rest of him (football, the piano, tech and the gym); his newspaper; and Contact, a form that emails "
+            "him. The Exam Hall game runs the real ProctorVision pipeline in your browser: your webcam drives the "
+            "student's head, and looking away too long or holding up a phone gets you caught. Your video never "
+            "leaves your laptop. It uses 478 face points, a 28 degree yaw limit, a phone weight of 35 and a 15 "
+            "second risk half-life."
+        ),
+    },
 ]

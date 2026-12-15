@@ -235,6 +235,23 @@ function fallbackMoods(moods: Mood[]): MusicPage["moods"] {
   }));
 }
 
+/** Covers for playlists the Web API couldn't return, from Spotify's public oEmbed (no key, separate limits). */
+async function fillCovers(moods: MusicPage["moods"]): Promise<void> {
+  const missing = moods.flatMap((m) => m.playlists).filter((p) => !p.imageUrl);
+  await Promise.all(
+    missing.map(async (p) => {
+      try {
+        const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(p.url)}`, {
+          next: { revalidate: SIX_HOURS },
+        });
+        if (res.ok) p.imageUrl = ((await res.json()) as { thumbnail_url?: string }).thumbnail_url ?? null;
+      } catch {
+        // No cover: the page draws a placeholder in the mood's colour.
+      }
+    }),
+  );
+}
+
 export async function getMusicPage(): Promise<MusicPage> {
   const fallbackFive: Artist[] = ALL_TIME_FIVE.map((a) => ({
     name: a.name,
@@ -268,7 +285,6 @@ export async function getMusicPage(): Promise<MusicPage> {
       getPlaylists(MOODS.flatMap((m) => m.playlists.filter((p) => p.id).map((p) => p.id))),
     ]);
 
-
     const moods = MOODS.map((m) => ({
       name: m.name,
       color: m.color,
@@ -292,6 +308,7 @@ export async function getMusicPage(): Promise<MusicPage> {
         ];
       }),
     }));
+    await fillCovers(moods);
 
     const all = moods.flatMap((m) => m.playlists);
     return {
@@ -304,6 +321,7 @@ export async function getMusicPage(): Promise<MusicPage> {
     };
   } catch {
     const moods = fallbackMoods(MOODS);
+    await fillCovers(moods);
     const all = moods.flatMap((m) => m.playlists);
     return {
       offline: true,

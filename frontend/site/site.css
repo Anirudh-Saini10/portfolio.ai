@@ -1,6 +1,6 @@
 :root{
   --bg:#0a0a0a; --ink:#efeee8; --ink2:#bdbcb5; --mute:#7c7b75; --line:#232321; --line2:#33332f;
-  --acc:#4f7cff;
+  --acc:#c8f54a; --accd:#4d6b00; --accl:#dcfa8a;
   --sans:'Host Grotesk',system-ui,sans-serif; --dot:'Doto',monospace; --pix:'Tiny5',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* now playing */
 .np{justify-self:end;width:100%;max-width:400px;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;padding:14px;border:1px solid var(--line2);border-radius:14px;background:#0f0f0ecc;backdrop-filter:blur(6px)}
 .np .art{width:84px;height:84px;border-radius:8px;background:
-  conic-gradient(from 210deg at 30% 70%,#4f7cff,#9db4ff,#1b1240,#4f7cff);position:relative;overflow:hidden}
+  conic-gradient(from 210deg at 30% 70%,var(--acc),var(--accl),#1b1240,var(--acc));position:relative;overflow:hidden}
 .np .art:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 3px,#0003 3px 4px),repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px)}
 .np .k{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);letter-spacing:.02em}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
@@ -197,7 +197,7 @@ body.light .top nav{color:#5b5a55}
 body.light .top nav a:hover{color:#000}
 body.light .btn{border-color:#c4c1b8}
 body.light .btn:hover{border-color:#141414}
-body.light .btn.more{border-color:var(--acc);color:#2f56d6}
+body.light .btn.more{border-color:var(--acc);color:var(--acc)}
 body.light .btn.more:hover{color:#fff}
 body.pg-life{background:#ebe9e3;color:#141414}
 body.pg-newspaper{background:#f2eee6;color:#141414}
@@ -229,7 +229,7 @@ h3.sub span{font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
 .lrow h4{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1}
 .lrow p{font-size:16px;color:#3c3b37;max-width:52ch}
 .lrow .go2{justify-self:end;font-size:14px;font-weight:500;border-bottom:1px solid #141414;padding-bottom:1px;margin-top:6px}
-.lrow .go2:hover{color:#2f56d6;border-color:#2f56d6}
+.lrow .go2:hover{color:var(--acc);border-color:var(--acc)}
 .lrow .tagz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .lrow .tagz span{font-size:12px;border:1px solid #b9b6ad;border-radius:999px;padding:2px 9px;color:#4a4944}
 
@@ -435,7 +435,7 @@ ul.hl li:before{content:'';width:6px;height:6px;background:var(--acc);margin-top
 .cert2:hover{border-color:#3a3a36;transform:translateY(-2px)}
 .cert2 .ct{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-top:8px}
 .cert2 .ci{font-size:14px;color:var(--ink2)}
-.cert2 .cd{font-size:13px;color:#9db4ff}
+.cert2 .cd{font-size:13px;color:var(--accl)}
 .cert2 .cf{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid #222220;padding-top:10px}
 .cert2 .cf a{color:var(--ink2);border-bottom:1px solid #3a3a36}
 .srow{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid #222220}
@@ -582,7 +582,7 @@ ul.hl2 li{break-inside:avoid}
 .srow>div>.crow:last-child{border-bottom:0}
 .crow .ct{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 .crow .ci{font-size:14px;color:var(--mute);margin-top:3px}
-.crow .ci em{font-style:normal;color:#9db4ff;margin-left:10px}
+.crow .ci em{font-style:normal;color:var(--accl);margin-left:10px}
 .crow .cv{font-size:13.5px;font-weight:500;color:var(--ink2);border-bottom:1px solid #3a3a36;white-space:nowrap}
 .crow .cv:hover{color:var(--ink);border-color:var(--acc)}
 .srow .also{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.6}
@@ -602,7 +602,7 @@ ul.hl2 li{break-inside:avoid}
 .otc-walk{grid-column:2;justify-self:start;font-size:14px;font-weight:500;color:var(--acc);border-bottom:1px solid currentColor}
 .contact{background:#121211;border:1px solid #262624;border-radius:16px;padding:30px;margin-top:22px}
 .lhead .walk{margin-top:18px;font-size:15px}
-.lhead .walk a{color:#2f56d6;border-bottom:1px solid currentColor;font-weight:500}
+.lhead .walk a{color:var(--acc);border-bottom:1px solid currentColor;font-weight:500}
 
 /* music: moods */
 .mtabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid #262624;border-radius:14px;background:#121211;margin-bottom:22px}
@@ -611,7 +611,7 @@ ul.hl2 li{break-inside:avoid}
 .mtabs button em{font-style:normal;font-size:12px;color:var(--mute)}
 .mtabs button.on{background:var(--ink);color:#0a0a0a}
 .mtabs button.on em{color:#55544f}
-.mtabs button.all{margin-left:auto;border-left:1px solid #262624;border-radius:0 10px 10px 0}
+.mtabs button.all{border-right:1px solid #262624;border-radius:10px 0 0 10px}
 .mtabs button.all.on{border-radius:10px}
 #moods{min-height:220px}
 #moods .pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -815,3 +815,15 @@ form.wallf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .pn.feat.pv{grid-template-columns:1.45fr 1fr}
 .pvtag{position:absolute;right:10px;top:10px;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--ink2);background:#0a0a0acc;border:1px solid #2a2a27;border-radius:999px;padding:3px 9px}
 @media (max-width:860px){.pn.feat.pv{grid-template-columns:minmax(0,1fr)}}
+
+/* accent themes: lime by default; the full stop after my name switches them */
+html[data-acc=blue]{--acc:#4f7cff;--accd:#2f56d6;--accl:#9db4ff}
+html[data-acc=orange]{--acc:#ff5a1f;--accd:#d9430c;--accl:#ff9a6b}
+body.light{--acc:var(--accd)}
+.hero h1 .sq{cursor:var(--curp,pointer);transition:transform .15s}
+.hero h1 .sq:hover{transform:scale(1.25)}
+.accpick{position:absolute;z-index:40;display:flex;gap:8px;padding:8px;border:1px solid var(--line2);border-radius:999px;background:#0f0f0ef2;backdrop-filter:blur(8px);box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(4px) scale(.96);pointer-events:none;transition:opacity .15s,transform .15s}
+.accpick.on{opacity:1;transform:none;pointer-events:auto}
+.accpick button{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid transparent;outline:2px solid transparent;outline-offset:2px;transition:transform .15s}
+.accpick button:hover{transform:scale(1.1)}
+.accpick button.on{outline-color:var(--c)}

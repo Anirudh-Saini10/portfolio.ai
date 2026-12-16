@@ -32,7 +32,7 @@ const CONFIG = {
   },
 };
 
-const BOOT = `(function(){var p=location.pathname.replace(/^\\/+|\\/+$/g,''),P={'life':1,'life/music':1,'life/cinema':1,'newspaper':1};
+const BOOT = `(function(){try{var a=localStorage.getItem('acc');if(a==='blue'||a==='orange')document.documentElement.dataset.acc=a}catch(e){}var p=location.pathname.replace(/^\\/+|\\/+$/g,''),P={'life':1,'life/music':1,'life/cinema':1,'newspaper':1};
 if(location.hash.indexOf('#/')===0){var h=location.hash.slice(2);if(P[h]){history.replaceState(null,'','/'+h);p=h}}
 if(!P[p])return;document.querySelectorAll('.page').forEach(function(e){e.hidden=e.getAttribute('data-route')!==p});
 document.getElementById('main').hidden=true;document.body.className='pg-'+p.replace('/','-')+((p==='life'||p==='newspaper')?' light':'');})();`;

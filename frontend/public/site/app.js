@@ -53,7 +53,7 @@ function bgFrame(ts){
       const dx=x-cx,dy=y-cy,l=Math.exp(-(dx*dx+dy*dy)/700);
       v+=l*.55;v*=MK[y*BW+x];
       const i=(y*BW+x)*4,on=v>BAY[((y&3)<<2)|(x&3)];
-      if(on){const a=Math.min(1,l*1.6);d[i]=40+(255-40)*a;d[i+1]=39+(90-39)*a;d[i+2]=36+(31-36)*a}
+      if(on){const a=Math.min(1,l*1.6);d[i]=40+(79-40)*a;d[i+1]=39+(124-39)*a;d[i+2]=36+(255-36)*a}
       else{d[i]=10;d[i+1]=10;d[i+2]=10}
       d[i+3]=255;
     }

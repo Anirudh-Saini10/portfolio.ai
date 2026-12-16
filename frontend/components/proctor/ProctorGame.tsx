@@ -314,7 +314,7 @@ function Intro({ onStart, error }: { onStart: () => void; error: string | null }
       <p className="mt-3 text-sm text-[#85847e]">Your video never leaves your device. Nothing is recorded or uploaded.</p>
       {error && <p className="mt-4 rounded-[10px] border border-[#5a2a20] bg-[#1d1210] p-3 text-sm text-[#ff9a6b]">{error}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={onStart} className="rounded-full bg-[#ff5a1f] px-5 py-2.5 font-medium text-[#0a0a0a] hover:brightness-110">
+        <button onClick={onStart} className="rounded-full bg-[#4f7cff] px-5 py-2.5 font-medium text-[#0a0a0a] hover:brightness-110">
           Play with my camera
         </button>
       </div>
@@ -595,7 +595,7 @@ function Report({ g, onAgain }: { g: ExamGame; onAgain: () => void }) {
         </p>
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={onAgain} className="rounded-full bg-[#ff5a1f] px-5 py-2.5 font-medium text-[#0a0a0a] hover:brightness-110">
+        <button onClick={onAgain} className="rounded-full bg-[#4f7cff] px-5 py-2.5 font-medium text-[#0a0a0a] hover:brightness-110">
           Play again
         </button>
         <a href="/" className="rounded-full border border-[#33332f] px-5 py-2.5 font-medium hover:border-[#85847e]">

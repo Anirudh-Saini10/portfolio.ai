@@ -187,12 +187,12 @@ const WR={
    <p class="tl">Computer vision proctoring, built for integrity.</p><p class="ds">${PV.d}</p>
    <div class="lbl" style="margin-top:18px">How it works</div>${hlH(PV.hl)}${stackL(PV.tags)}
    <div class="acts"><a class="btn sm" href="${PV.url}" target="_blank">Try it live ↗</a><a class="btn sm ac" href="#" data-play="proctorvision">Play the game ▸</a><a class="btn sm" href="#ask" data-ask="${QS[2]}">Ask the twin about it →</a></div>
-  </div><div><div class="pvprev"><canvas id="pvC" width="128" height="96"></canvas>
+  </div><div><div class="pvprev"><canvas id="pvC" width="128" height="96"></canvas><span class="pvtag">Sample frame · not your camera</span>
    <div class="bx f" style="left:16%;top:16%;width:34%;height:58%"><span>face · yaw 12° · pitch 4°</span></div>
    <div class="bx" style="left:62%;top:42%;width:17%;height:34%"><span>cell phone 0.87</span></div>
    <div class="pvhud"><span>Risk 41</span><i><b></b></i><span style="color:#9db4ff">phone +45</span></div></div>
-   <div class="pvtel"><div class="th"><span>LIVE TELEMETRY</span><span>session://preview</span></div><div class="tv"><div><small>GAZE.DEV</small><b id="tGz">0.048</b></div><div><small>HEAD.YAW</small><b id="tYw">-1.09°</b></div><div><small>RISK</small><b>41<em>/100</em></b></div><div><small>FPS</small><b id="tFp">27.3</b></div></div><canvas id="tWave"></canvas></div>
-   <p class="pvcap">What it sees, and the telemetry strip from its own dashboard. The face box drives the head-pose check; the phone adds 45 to the risk score.</p></div></div>
+   <div class="pvtel"><div class="th"><span>SAMPLE TELEMETRY</span><span>from a test session</span></div><div class="tv"><div><small>GAZE.DEV</small><b id="tGz">0.048</b></div><div><small>HEAD.YAW</small><b id="tYw">-1.09°</b></div><div><small>RISK</small><b>41<em>/100</em></b></div><div><small>FPS</small><b id="tFp">27.3</b></div></div><canvas id="tWave"></canvas></div>
+   <p class="pvcap">A still from a test session and the telemetry strip from its dashboard. Nothing here uses your camera. The face box drives the head-pose check; the phone adds 45 to the risk score.</p></div></div>
   <div class="pgrid">${PROJ.map(p=>`<div class="pn">${meta([`<span>${p.cat}</span>`,p.st==='Building'?'<span class="bd">Still building</span>':'<span>Live</span>'])}
    <h3 class="s2">${p.n}</h3><p class="tl">${p.t}</p><p class="ds">${p.d}</p>${stackL(p.tags)}
    <div class="acts">${p.self?`<a class="btn sm" href="#ask">You're on it. Ask it ↑</a>`:`<a class="btn sm" href="${p.url}" target="_blank">${p.st==='Building'?'Preview':'Live'} ↗</a><a class="btn sm" href="#ask" data-ask="Tell me about ${p.n}">Ask the twin about it →</a>`}</div></div>`).join('')}</div>`,
@@ -204,11 +204,9 @@ function drawFleet(){const c=$('#fleetC');if(!c)return;const x=c.getContext('2d'
   const home=new Set();while(home.size<1400)home.add(rnd()*7700|0);
   for(let i=0;i<7700;i++){let col=home.has(i)?'#c8c7c0':'#2a2a27';const r=rnd();if(r<.006)col='#ff5a1f';else if(r<.02)col='#ffbe3c';x.fillStyle=col;x.fillRect((i%110)*4,(i/110|0)*4,3,3)}}
 let telT=null;
-function startTel(){clearInterval(telT);const wv=$('#tWave');if(!wv)return;const g=wv.getContext('2d');wv.width=wv.clientWidth*2;wv.height=112;let k=0;
-  telT=setInterval(()=>{if(!document.body.contains(wv)){clearInterval(telT);return}k++;const t=k/10;
-    $('#tGz').textContent=(.03+.035*Math.abs(Math.sin(t*.7))).toFixed(3);$('#tYw').textContent=(Math.sin(t*.5)*2.4-.6).toFixed(2)+'°';if(k%5===0)$('#tFp').textContent=(27+Math.random()*3).toFixed(1);
-    g.clearRect(0,0,wv.width,112);g.beginPath();for(let i=0;i<=wv.width;i+=4){const y=60+Math.sin(i*.012+t)*18+Math.sin(i*.031+t*1.7)*8;i?g.lineTo(i,y):g.moveTo(i,y)}
-    g.strokeStyle='#4f7cff';g.lineWidth=3;g.stroke();g.lineTo(wv.width,112);g.lineTo(0,112);g.closePath();g.fillStyle='#4f7cff1f';g.fill()},RM?1000:100)}
+function startTel(){clearInterval(telT);const wv=$('#tWave');if(!wv)return;const g=wv.getContext('2d');wv.width=wv.clientWidth*2;wv.height=112;const t=2;
+  g.beginPath();for(let i=0;i<=wv.width;i+=4){const y=60+Math.sin(i*.012+t)*18+Math.sin(i*.031+t*1.7)*8;i?g.lineTo(i,y):g.moveTo(i,y)}
+  g.strokeStyle='#4f7cff';g.lineWidth=3;g.stroke();g.lineTo(wv.width,112);g.lineTo(0,112);g.closePath();g.fillStyle='#4f7cff1f';g.fill()}
 const TABS=[["startup","My startup",""],["experience","Experience",""],["projects","Projects",PROJ.length+1],["certifications","Certifications",CERTS.length],["stack","Tech stack",STACK.reduce((s,g)=>s+g[2].length,0)]];
 let curTab="projects";
 function renderWork(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===curTab?'on':''}">${t[1]}${t[2]?`<em>${t[2]}</em>`:''}</button>`).join('');
@@ -301,7 +299,7 @@ $('#mE').onclick=()=>{if(W.active&&!winOpen)openWin(W.active)};
   const svg=(f,l)=>{let r='';AR.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x='${x}' y='${y}' width='1' height='1' fill='${c==='X'?l:f}'/>`}));
     return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 12 16' shape-rendering='crispEdges'>${r}</svg>`)}") 1 1, auto`};
   const s=document.documentElement.style;
-  s.setProperty('--cur',svg('#efeee8','#0a0a0a'));s.setProperty('--curp',svg('#ff5a1f','#0a0a0a'));
+  s.setProperty('--cur',svg('#efeee8','#0a0a0a'));s.setProperty('--curp',svg('#4f7cff','#0a0a0a'));
   s.setProperty('--curw',svg('#ffd23f','#1b1240'));s.setProperty('--curwp',svg('#2ec4b6','#1b1240'));
 })();
 
@@ -328,7 +326,7 @@ $('#sndBtn').onclick=e=>{e.stopPropagation();setSound(!soundOn)};setSound(soundO
 function burst(x,y,cols){if(RM)return;for(let i=0;i<8;i++){const p=document.createElement('i');p.className='spk';const a=i/8*Math.PI*2+Math.random()*.4,d=12+Math.random()*14;p.style.left=x+'px';p.style.top=y+'px';p.style.background=cols[i%cols.length];document.body.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transform=`translate(${Math.round(Math.cos(a)*d/2)*2}px,${Math.round(Math.sin(a)*d/2)*2}px)`;p.style.opacity=0}));setTimeout(()=>p.remove(),420)}}
 addEventListener('pointerdown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
   if(inWorld){burst(e.clientX,e.clientY,['#ffd23f','#2ec4b6','#e83f6f','#fff8ea']);if(e.target.closest('button,.back,.go,.idx a'))snd('blip');return}
-  burst(e.clientX,e.clientY,document.body.classList.contains('light')?['#ff5a1f','#141414']:['#ff5a1f','#efeee8']);
+  burst(e.clientX,e.clientY,document.body.classList.contains('light')?['#2f56d6','#141414']:['#4f7cff','#efeee8']);
   if(e.target.closest('a,button,.wr .h,[onclick],.poster,.pl'))snd('ui')},true);
 let lastHover=null;addEventListener('pointerover',e=>{const h=e.target.closest('.wr .h,.otc-doors a,.crow .cv,.tabs2 button,.plx,.sugg button,.top nav a,.lrow,.poster,.pl,.aw,.cr');if(h&&h!==lastHover){lastHover=h;snd('hover')}else if(!h)lastHover=null});
 addEventListener('keydown',e=>{if(['INPUT'].includes(e.target.tagName)&&e.key.length===1)snd('type')});

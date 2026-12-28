@@ -427,7 +427,8 @@ const getJ=(p,ms=8000)=>fetch(p,{signal:AbortSignal.timeout(ms)}).then(r=>r.ok?r
 const liLive=(i,art,sq,b,s,u)=>`<li><span class="r">${i+1}</span><span class="ai${sq?' sq':''}" style="${art}"></span><div><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(b)}</a>`:esc(b)}</b><span>${esc(s)}</span></div></li>`;
 const outLink=(el,u)=>{if(!el||!u)return;el.href=u;el.target='_blank';el.rel='noopener';el.onclick=null};
 async function liveMusic(){
-  const d=await getJ('/api/music',30000);if(!d||d.offline){['#topArt','#topTr'].forEach(s=>$(s).innerHTML='<li class="wait">Spotify isn’t answering right now. Try again later.</li>');return}
+  const d=await getJ('/api/music',30000);const busy='<li class="wait">Spotify isn’t answering right now. Try again later.</li>';
+  if(!d||!d.moods){['#topArt','#topTr'].forEach(s=>$(s).innerHTML=busy);return}
   MOODS.length=0;d.moods.forEach(m=>MOODS.push([m.name,m.color,m.playlists.map(p=>[p.name,p.sound,p.imageUrl,p.url,p.trackCount])]));
   ALLP.length=0;MOODS.forEach(m=>m[2].forEach(p=>ALLP.push([p[0],p[1],m[0]])));
   MI=Math.min(MI,MOODS.length-1);drawMoods();
@@ -435,7 +436,7 @@ async function liveMusic(){
   if(p){$('#potdArt').style.cssText=p.imageUrl?cov(p.imageUrl):ART(7);$('#potdN').textContent=p.name;
     $('#potdM').textContent=(p.sound?p.sound+' · ':'')+'from '+p.mood+(p.trackCount?' · '+p.trackCount+' songs':'');
     outLink(document.querySelector('#pMusic .potd .btn'),p.url)}
-  $('#topArt').innerHTML=$('#topTr').innerHTML='';
+  $('#topArt').innerHTML=d.topArtists.length?'':busy;$('#topTr').innerHTML=d.topTracks.length?'':busy;
   if(d.topArtists.length)$('#topArt').innerHTML=d.topArtists.map((a,i)=>liLive(i,a.imageUrl?cov(a.imageUrl):ART(i+40),0,a.name,'On repeat this month',a.url)).join('');
   if(d.topTracks.length)$('#topTr').innerHTML=d.topTracks.map((t,i)=>liLive(i,t.artUrl?cov(t.artUrl):ART(i+60),1,t.title,t.artist,t.trackUrl)).join('');
   if(d.allTimeFive.length){$('#topAll').innerHTML=d.allTimeFive.map((a,i)=>liLive(i,a.imageUrl?cov(a.imageUrl):ART(i+20),0,a.name,'All-time',a.url)).join('');$('#topAll').closest('div').hidden=false}

@@ -36,6 +36,8 @@ export type NowPlaying = { offline: false; track: Track | null } | { offline: tr
 
 export type MusicPage = {
   offline: boolean;
+  /** True only when every live part answered; only complete pages are cached for hours. */
+  complete: boolean;
   topArtists: Artist[];
   topTracks: Track[];
   allTimeFive: Artist[];
@@ -264,6 +266,7 @@ export async function getMusicPage(): Promise<MusicPage> {
     const all = moods.flatMap((m) => m.playlists);
     return {
       offline: true,
+      complete: false,
       topArtists: [],
       topTracks: [],
       allTimeFive: fallbackFive,
@@ -273,17 +276,19 @@ export async function getMusicPage(): Promise<MusicPage> {
   }
 
   try {
-    const [artists, tracks, five, playlists] = await Promise.all([
-      get<{ items: SArtist[] }>("/me/top/artists?time_range=short_term&limit=5", SIX_HOURS),
-      get<{ items: STrack[] }>("/me/top/tracks?time_range=short_term&limit=5", SIX_HOURS),
+    // Each part fails on its own: one rate-limited call shouldn't blank the whole page.
+    const [artists, tracks, five] = await Promise.all([
+      get<{ items: SArtist[] }>("/me/top/artists?time_range=short_term&limit=5", SIX_HOURS).catch(() => null),
+      get<{ items: STrack[] }>("/me/top/tracks?time_range=short_term&limit=5", SIX_HOURS).catch(() => null),
       ALL_TIME_FIVE.some((a) => a.id)
         ? get<{ artists: SArtist[] }>(
             `/artists?ids=${ALL_TIME_FIVE.filter((a) => a.id).map((a) => a.id).join(",")}`,
             SIX_HOURS,
           ).catch(() => null)
         : Promise.resolve(null),
-      getPlaylists(MOODS.flatMap((m) => m.playlists.filter((p) => p.id).map((p) => p.id))),
     ]);
+    // Playlists after the top lists, so their ~40 requests can't rate-limit the calls above.
+    const playlists = await getPlaylists(MOODS.flatMap((m) => m.playlists.filter((p) => p.id).map((p) => p.id)));
 
     const moods = MOODS.map((m) => ({
       name: m.name,
@@ -312,9 +317,10 @@ export async function getMusicPage(): Promise<MusicPage> {
 
     const all = moods.flatMap((m) => m.playlists);
     return {
-      offline: false,
-      topArtists: (artists.body?.items ?? []).map(toArtist),
-      topTracks: (tracks.body?.items ?? []).map((t) => toTrack(t)),
+      offline: !artists && !tracks,
+      complete: Boolean(artists && tracks),
+      topArtists: (artists?.body?.items ?? []).map(toArtist),
+      topTracks: (tracks?.body?.items ?? []).map((t) => toTrack(t)),
       allTimeFive: five?.body?.artists?.length ? five.body.artists.map(toArtist) : fallbackFive,
       moods,
       playlistOfTheDay: all[playlistOfTheDayIndex(all.length)] ?? null,
@@ -325,6 +331,7 @@ export async function getMusicPage(): Promise<MusicPage> {
     const all = moods.flatMap((m) => m.playlists);
     return {
       offline: true,
+      complete: false,
       topArtists: [],
       topTracks: [],
       allTimeFive: fallbackFive,

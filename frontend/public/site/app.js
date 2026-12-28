@@ -27,7 +27,7 @@ addEventListener('scroll',()=>$('#top').classList.toggle('solid',scrollY>40));
 
 /* ===================== dithered live background ===================== */
 const ACC={lime:{c:'#c8f54a',d:'#4d6b00',g:[200,245,74]},blue:{c:'#4f7cff',d:'#2f56d6',g:[79,124,255]},orange:{c:'#ff5a1f',d:'#d9430c',g:[255,90,31]}};
-let accN=(()=>{try{const v=localStorage.getItem('acc');return ACC[v]?v:'lime'}catch(e){return 'lime'}})(),GL=ACC[accN].g;
+let accN=(()=>{try{const v=localStorage.getItem('acc');return ACC[v]?v:'orange'}catch(e){return 'orange'}})(),GL=ACC[accN].g;
 const bg=$('#bg'),bctx=bg.getContext('2d');const S=4;let BW,BH,off,octx,img;
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
 let mx=-9999,my=-9999,smx=-9999,smy=-9999;
@@ -79,7 +79,7 @@ function setAcc(n){if(!ACC[n])return;accN=n;GL=ACC[n].g;document.documentElement
 (function(){
   document.documentElement.dataset.acc=accN;
   const pk=document.createElement('div');pk.className='accpick';pk.setAttribute('role','dialog');pk.setAttribute('aria-label','Accent colour');
-  pk.innerHTML=[['lime','Lime'],['blue','Blue'],['orange','Orange']].map(([k,t])=>`<button data-a="${k}" title="${t}" aria-label="${t}" style="--c:${ACC[k].c}" class="${k===accN?'on':''}"></button>`).join('');
+  pk.innerHTML=[['orange','Orange'],['lime','Lime'],['blue','Blue']].map(([k,t])=>`<button data-a="${k}" title="${t}" aria-label="${t}" style="--c:${ACC[k].c}" class="${k===accN?'on':''}"></button>`).join('');
   document.body.appendChild(pk);
   const close=()=>pk.classList.remove('on');
   document.addEventListener('click',e=>{

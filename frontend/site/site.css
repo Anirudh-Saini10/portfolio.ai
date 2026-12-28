@@ -1,6 +1,6 @@
 :root{
   --bg:#0a0a0a; --ink:#efeee8; --ink2:#bdbcb5; --mute:#7c7b75; --line:#232321; --line2:#33332f;
-  --acc:#c8f54a; --accd:#4d6b00; --accl:#dcfa8a;
+  --acc:#ff5a1f; --accd:#d9430c; --accl:#ff9a6b;
   --sans:'Host Grotesk',system-ui,sans-serif; --dot:'Doto',monospace; --pix:'Tiny5',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -816,9 +816,9 @@ form.wallf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .pvtag{position:absolute;right:10px;top:10px;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--ink2);background:#0a0a0acc;border:1px solid #2a2a27;border-radius:999px;padding:3px 9px}
 @media (max-width:860px){.pn.feat.pv{grid-template-columns:minmax(0,1fr)}}
 
-/* accent themes: lime by default; the full stop after my name switches them */
+/* accent themes: orange by default; the full stop after my name switches them */
 html[data-acc=blue]{--acc:#4f7cff;--accd:#2f56d6;--accl:#9db4ff}
-html[data-acc=orange]{--acc:#ff5a1f;--accd:#d9430c;--accl:#ff9a6b}
+html[data-acc=lime]{--acc:#c8f54a;--accd:#4d6b00;--accl:#dcfa8a}
 body.light{--acc:var(--accd)}
 .hero h1 .sq{cursor:var(--curp,pointer);transition:transform .15s}
 .hero h1 .sq:hover{transform:scale(1.25)}
